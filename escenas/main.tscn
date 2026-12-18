@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dq0rgo1cfh1q6"]
+
+[ext_resource type="Script" uid="uid://dbxw4cjwpk6gj" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="2_startxr"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="3_body"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="4_lhand"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="5_rhand"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="6_pickup"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="7_direct"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="8_turn"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="9_pointer"]
+[ext_resource type="PackedScene" uid="uid://bjcxf427un2wp" path="res://addons/godot-xr-tools/player/poke/poke.tscn" id="16_poke"]
+[ext_resource type="Script" path="res://scripts/casino/movimiento_casino.gd" id="20_mov"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="StartXR" parent="." instance=ExtResource("2_startxr")]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+far = 450.0
+
+[node name="ManoIzquierda" type="XRController3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.2, -0.3)
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="XROrigin3D/ManoIzquierda" instance=ExtResource("4_lhand")]
+
+[node name="DedoIndice" type="BoneAttachment3D" parent="XROrigin3D/ManoIzquierda"]
+bone_name = "Index_Tip_L"
+bone_idx = 9
+use_external_skeleton = true
+external_skeleton = NodePath("../LeftHand/Hand_Nails_low_L/Armature/Skeleton3D")
+
+[node name="Poke" parent="XROrigin3D/ManoIzquierda/DedoIndice" instance=ExtResource("16_poke")]
+radius = 0.01
+
+[node name="FunctionPickup" parent="XROrigin3D/ManoIzquierda" instance=ExtResource("6_pickup")]
+
+[node name="MovementDirect" parent="XROrigin3D/ManoIzquierda" instance=ExtResource("7_direct")]
+strafe = true
+
+[node name="ManoDerecha" type="XRController3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.2, -0.3)
+tracker = &"right_hand"
+
+[node name="RightHand" parent="XROrigin3D/ManoDerecha" instance=ExtResource("5_rhand")]
+
+[node name="DedoIndice" type="BoneAttachment3D" parent="XROrigin3D/ManoDerecha"]
+bone_name = "Index_Tip_R"
+bone_idx = 9
+use_external_skeleton = true
+external_skeleton = NodePath("../RightHand/Hand_Nails_low_R/Armature/Skeleton3D")
+
+[node name="Poke" parent="XROrigin3D/ManoDerecha/DedoIndice" instance=ExtResource("16_poke")]
+radius = 0.01
+
+[node name="FunctionPickup" parent="XROrigin3D/ManoDerecha" instance=ExtResource("6_pickup")]
+
+[node name="MovementTurn" parent="XROrigin3D/ManoDerecha" instance=ExtResource("8_turn")]
+
+[node name="FunctionPointer" parent="XROrigin3D/ManoDerecha" instance=ExtResource("9_pointer")]
+distance = 6.0
+
+[node name="PlayerBody" parent="XROrigin3D" instance=ExtResource("3_body")]
+
+[node name="MovimientoCasino" type="Node3D" parent="XROrigin3D" groups=["movement_providers"]]
+script = ExtResource("20_mov")
+
+[node name="Mundo" type="Node3D" parent="."]
+
+[connection signal="xr_started" from="StartXR" to="." method="_on_start_xr_xr_started"]

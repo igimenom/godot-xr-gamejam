@@ -1,0 +1,61 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+
+# Godot-specific
+*.translation
+export_presets.cfg
+
+# Mono-specific (C# support)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System/tool-specific
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Build results
+builds/
+exports/
+*.exe
+*.pck
+*.zip
+*.dmg
+*.app
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+logs/
+*.log
+
+# Temp files
+*.tmp
+*.bak
+*.backup
+
+# User-specific
+user://
+*.save
+
+# Assets temporales
+assets/temp/
+*.blend1
+*.blend2
+
+# Compilados
+*.o
+*.os
+*.so
+*.pyc
+
+# macOS
+.AppleDouble
+.LSOverride
