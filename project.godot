@@ -9,7 +9,7 @@
 config_version=5
 
 [application]
- 
+
 config/name="Gran Casino Imperial VR"
 config/description="Las Vegas Strip en realidad virtual para Pico 4 (basado en la plantilla XR de la Game Jam)."
 run/main_scene="res://escenas/main.tscn"
