@@ -20,6 +20,7 @@ var bet_btn: Btn3D
 var auto_btn: Btn3D
 var spin_btn: Btn3D
 var _flash := 0.0
+<<<<<<< HEAD
 var _win_t := 0.0
 var hurried := false
 ## Palanca física en VR: la agarras con el grip y tiras hacia ti.
@@ -27,6 +28,8 @@ var grabbed: XRController3D = null
 var lever_angle := 0.0
 var _armed := true
 var _lever_tw: Tween
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var _t := 0.0
 
 
@@ -40,7 +43,10 @@ func _init(color := Color(1, 0.3, 0.6), max_bet := 50) -> void:
 
 
 func _ready() -> void:
+<<<<<<< HEAD
 	add_to_group("juego")
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var col: Color = get_meta("color")
 	var body := B.mat(Color(0.55, 0.55, 0.62), 0.0, 0.85, 0.25)
 	B.box(self, Vector3(1.3, 1.05, 0.85), Vector3(0, 0.525, 0), body, true)
@@ -69,7 +75,10 @@ func _ready() -> void:
 	bet_btn = Btn3D.make(self, Vector3(0.3, 0.05, 0.18), Vector3(-0.38, 1.14, 0.36), "", Color(0.15, 0.3, 0.7), _next_bet)
 	auto_btn = Btn3D.make(self, Vector3(0.3, 0.05, 0.18), Vector3(0.0, 1.14, 0.36), "AUTO", Color(0.5, 0.2, 0.6), _toggle_auto, "Tiradas automáticas")
 	spin_btn = Btn3D.make(self, Vector3(0.3, 0.05, 0.18), Vector3(0.38, 1.14, 0.36), "GIRAR", Color(0.1, 0.6, 0.2), spin)
+<<<<<<< HEAD
 	_build_lights(col)
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	lever = Node3D.new()
 	lever.position = Vector3(0.75, 1.3, 0.0)
 	add_child(lever)
@@ -79,6 +88,7 @@ func _ready() -> void:
 	_update_labels()
 
 
+<<<<<<< HEAD
 ## Marco de bombillas alrededor de la pantalla y el cartel. Persiguen en reposo, corren más al
 ## girar y destellan de colores al ganar. Máx. 3 destellos/s (seguro para fotosensibilidad en VR).
 var _light_mats := []
@@ -142,6 +152,8 @@ func _update_lights(dt: float) -> void:
 	pl.light_energy = 1.8 if _flash > 0.0 else (0.9 if spinning else 0.5)
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func _bet() -> int:
 	return get_meta("bets")[bet_i]
 
@@ -163,6 +175,7 @@ func _toggle_auto() -> void:
 func _update_labels() -> void:
 	bet_btn.set_text("APUESTA $%d" % _bet())
 	auto_btn.set_text("AUTO: SÍ" if auto else "AUTO: NO")
+<<<<<<< HEAD
 	spin_btn.hint = "Girar ($%d). Se paran solos; pulsa otra vez para pararlos antes" % _bet()
 
 
@@ -178,17 +191,24 @@ func hurry() -> void:
 			r["speed"] *= 1.4
 			k += 1
 	Sfx.play("stop", 1.4)
+=======
+	spin_btn.hint = "Girar ($%d). Los rodillos se paran solos" % _bet()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func spin() -> void:
 	if spinning:
+<<<<<<< HEAD
 		hurry()
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		return
 	if not Game.pay(_bet()):
 		auto = false
 		_update_labels()
 		return
 	spinning = true
+<<<<<<< HEAD
 	hurried = false
 	win_lbl.text = ""
 	Sfx.play("lever")
@@ -196,6 +216,13 @@ func spin() -> void:
 		_lever_tw = create_tween()
 		_lever_tw.tween_property(lever, "rotation:x", 1.0, 0.15)
 		_lever_tw.tween_property(lever, "rotation:x", 0.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+=======
+	win_lbl.text = ""
+	Sfx.play("lever")
+	var tw := create_tween()
+	tw.tween_property(lever, "rotation:x", 1.0, 0.15)
+	tw.tween_property(lever, "rotation:x", 0.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	for k in 3:
 		var r: Dictionary = reels[k]
@@ -205,6 +232,7 @@ func spin() -> void:
 		r["speed"] = 16.0 + k * 2.0
 
 
+<<<<<<< HEAD
 ## La bola de la palanca sigue a la mano mientras aprietas el grip. Al bajarla del todo
 ## gira (o, si ya gira, se para antes). Hay que volver a subirla para tirar otra vez.
 func _update_lever(dt: float) -> void:
@@ -265,6 +293,13 @@ func _process(dt: float) -> void:
 		_win_t -= dt
 		if _win_t <= 0.0:
 			win_lbl.text = ""
+=======
+func _process(dt: float) -> void:
+	_t += dt
+	if _flash > 0.0:
+		_flash -= dt
+		top_mat.emission_energy_multiplier = 2.5 + 3.0 * absf(sin(_t * 14.0))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if not spinning:
 		return
 	var done := true
@@ -319,7 +354,10 @@ func _payout() -> void:
 		Game.say("Tragaperras: ¡ganas $%d!" % win)
 	else:
 		win_lbl.text = "Sin premio"
+<<<<<<< HEAD
 	_win_t = 3.0
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if auto:
 		await get_tree().create_timer(0.9).timeout
 		if auto:

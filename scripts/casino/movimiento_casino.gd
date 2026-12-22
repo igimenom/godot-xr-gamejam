@@ -10,8 +10,11 @@ extends XRToolsMovementProvider
 @export var desktop_speed : float = 3.2
 
 var _mouse := Vector2.ZERO
+<<<<<<< HEAD
 var sprinting := false
 var _click_prev := false
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var _jump := false
 
 
@@ -36,6 +39,7 @@ func physics_movement(delta: float, body: XRToolsPlayerBody, _disabled: bool):
 	if p.locked:
 		body.ground_control_velocity = Vector2.ZERO
 		return
+<<<<<<< HEAD
 	if p.seated:
 		# Sentado: se puede mirar (y girar en VR), no andar. Te levantas al intentar moverte o saltar.
 		var want_up := false
@@ -52,6 +56,8 @@ func physics_movement(delta: float, body: XRToolsPlayerBody, _disabled: bool):
 		if want_up:
 			p.stand_up()
 		return
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if not p.xr:
 		var look: float = 0.0025 * fx.look_mult()
 		body.rotate_player(_mouse.x * look)
@@ -62,6 +68,7 @@ func physics_movement(delta: float, body: XRToolsPlayerBody, _disabled: bool):
 		if Input.is_action_pressed("sprint"):
 			body.ground_control_velocity *= 1.8
 		if _jump:
+<<<<<<< HEAD
 			_do_jump(body, fx)
 		_jump = false
 	else:
@@ -78,10 +85,20 @@ func physics_movement(delta: float, body: XRToolsPlayerBody, _disabled: bool):
 			body.ground_control_velocity *= 1.9
 		if p.rc.is_button_pressed("ax_button"):
 			_do_jump(body, fx)
+=======
+			body.request_jump()
+		_jump = false
+	else:
+		if p.lc.is_button_pressed("primary_click"):
+			body.ground_control_velocity *= 1.8
+		if p.rc.is_button_pressed("ax_button"):
+			body.request_jump()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	body.ground_control_velocity *= fx.speed_mult()
 	var dr := fx.drift()
 	if dr > 0.0 and body.ground_control_velocity.length() > 0.2:
 		body.ground_control_velocity.x += sin(Time.get_ticks_msec() / 700.0) * dr * 1.2
+<<<<<<< HEAD
 
 
 ## Salto de XR Tools multiplicado por los esteroides (con 3 dosis saltas casi 4 veces más).
@@ -90,3 +107,5 @@ func _do_jump(body: XRToolsPlayerBody, fx: Effects) -> void:
 	body.request_jump()
 	if body.velocity.y > vy + 0.1:
 		body.velocity.y = vy + (body.velocity.y - vy) * fx.jump_mult()
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2

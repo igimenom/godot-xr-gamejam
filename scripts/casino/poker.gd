@@ -9,7 +9,10 @@ var ph := []
 var ah := []
 var board := []
 var pot := 0
+<<<<<<< HEAD
 var my_in := 0
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var to_call := 0
 var raise_amt := 20
 var street := 0
@@ -34,7 +37,10 @@ func _init(b := 10) -> void:
 
 
 func _ready() -> void:
+<<<<<<< HEAD
 	add_to_group("juego")
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	Table.build(self, 3.4, 2.0, Color(0.05, 0.25, 0.4), "TEXAS HOLD'EM", "Ciega $%d · Contra la banca" % blind)
 	status = B.label(self, "Pulsa REPARTIR", Vector3(0, 1.45, -0.7), 48, Color(1, 1, 1), 0.003, 8)
 	ai_lbl = B.label(self, "Pedro: $%d" % ai_stack, Vector3(0, 1.75, -1.25), 44, Color(0.7, 0.9, 1), 0.003, 8)
@@ -75,9 +81,13 @@ func _refresh() -> void:
 		pot_chips.queue_free()
 		pot_chips = null
 	if pot > 0:
+<<<<<<< HEAD
 		# En la mesa solo se ven TUS fichas (delante de ti); el bote total va en el letrero
 		if my_in > 0:
 			pot_chips = Table.chips(self, my_in, Vector3(0.45, 0.893, 0.38))
+=======
+		pot_chips = Table.chips(self, pot, Vector3(0.75, 0.893, -0.25))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func _pre_name() -> String:
@@ -130,7 +140,10 @@ func _deal() -> void:
 	Game.pay(blind)
 	ai_stack -= blind
 	pot = blind * 2
+<<<<<<< HEAD
 	my_in = blind
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	to_call = 0
 	street = 0
 	allin = false
@@ -154,7 +167,10 @@ func _put_player(amt: int) -> int:
 	amt = mini(amt, Game.money)
 	Game.add_money(-amt)
 	pot += amt
+<<<<<<< HEAD
 	my_in += amt
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	Sfx.play("chip")
 	if Game.money == 0:
 		allin = true
@@ -313,6 +329,9 @@ func _end(msg: String, good: bool) -> void:
 	Game.say("Póker: " + msg)
 	Sfx.play("win" if good else "lose")
 	pot = 0
+<<<<<<< HEAD
 	my_in = 0
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	state = "idle"
 	_refresh()

@@ -2,10 +2,14 @@ class_name Shop
 extends RefCounted
 ## Bebidas y sustancias: catálogo, modelos 3D y expositores comprables.
 
+<<<<<<< HEAD
 ## Catálogo completo: bebidas, sustancias y las armas de la Armería (legales de llevar).
 static var ITEMS: Dictionary = _merge()
 
 const BASE := {
+=======
+const ITEMS := {
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	"cerveza": {"name": "Cerveza", "price": 5, "illegal": false},
 	"whisky": {"name": "Whisky", "price": 12, "illegal": false},
 	"coctel": {"name": "Cóctel", "price": 15, "illegal": false},
@@ -16,6 +20,7 @@ const BASE := {
 	"esteroides": {"name": "Esteroides", "price": 80, "illegal": true},
 	"mdma": {"name": "MDMA", "price": 60, "illegal": true},
 	"setas": {"name": "Setas", "price": 50, "illegal": true},
+<<<<<<< HEAD
 	"fajo": {"name": "Fajo de billetes", "price": 50, "illegal": false, "bills": 10},
 	# Comida: recupera vida al comerla
 	"hamburguesa": {"name": "Hamburguesa", "price": 8, "illegal": false, "heal": 45},
@@ -29,10 +34,14 @@ const BASE := {
 	"chaleco": {"name": "Chaleco antibalas", "price": 600, "illegal": false, "armor": 100},
 }
 const FOOD := ["hamburguesa", "perrito", "pizza"]
+=======
+}
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 const DRINKS := ["cerveza", "whisky", "coctel", "cafe", "batido"]
 const DRUGS := ["marihuana", "cocaina", "esteroides", "mdma", "setas"]
 
 
+<<<<<<< HEAD
 static func _merge() -> Dictionary:
 	var d := BASE.duplicate(true)
 	for id in Weapons.DATA:
@@ -99,6 +108,12 @@ static func model(id: String) -> Node3D:
 				B.box(g, Vector3(0.03, 0.04, 0.04), Vector3(s * 0.05, 0.17, 0), vm)
 			B.box(g, Vector3(0.07, 0.03, 0.01), Vector3(0, 0.11, 0.022), B.mat(Color(0.9, 0.9, 0.9), 0.3))
 			return g
+=======
+static func model(id: String) -> Node3D:
+	var g := Node3D.new()
+	var glass := B.unlit(Color(0.8, 0.9, 1.0), 0.35)
+	match id:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		"cerveza":
 			B.cyl(g, 0.032, 0.032, 0.14, Vector3(0, 0.07, 0), B.mat(Color(0.45, 0.25, 0.05), 0.2, 0.2, 0.2), 10)
 			B.cyl(g, 0.012, 0.028, 0.07, Vector3(0, 0.175, 0), B.mat(Color(0.45, 0.25, 0.05), 0.2, 0.2, 0.2), 10)
@@ -141,6 +156,7 @@ static func model(id: String) -> Node3D:
 	return g
 
 
+<<<<<<< HEAD
 ## Vendedores cuya mercancía es gratis hasta cierto momento (p. ej. cuando matas al camello).
 static var _free := {}
 static var _labels := {}
@@ -170,6 +186,10 @@ static func consumable(id: String) -> bool:
 ## Coloca expositores comprables en fila. step = separación entre objetos.
 ## Las etiquetas se escalonan en dos alturas para que no se pisen aunque los objetos estén juntos.
 static func place(parent: Node3D, ids: Array, start: Vector3, step: Vector3, seller := "") -> void:
+=======
+## Coloca expositores comprables en fila. step = separación entre objetos.
+static func place(parent: Node3D, ids: Array, start: Vector3, step: Vector3) -> void:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	for i in ids.size():
 		var id: String = ids[i]
 		var it: Dictionary = ITEMS[id]
@@ -179,6 +199,7 @@ static func place(parent: Node3D, ids: Array, start: Vector3, step: Vector3, sel
 		var m := model(id)
 		m.scale = Vector3.ONE * 1.6
 		o.add_child(m)
+<<<<<<< HEAD
 		var lb := B.label(o, _price_text(id, seller), Vector3(0, 0.34 + (i % 2) * 0.17, 0), 40, Color(1, 0.9, 0.5), 0.0028, 8)
 		lb.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 		lb.set_meta("id", id)
@@ -232,3 +253,18 @@ static func buy(id: String, seller := "") -> void:
 	Game.say("%s%s en la mano · %s%s" % [it["name"], " (gratis)" if free else "", keys, ". ¡Que no te lo vea la policía!" if it["illegal"] else ""])
 
 
+=======
+		var lb := B.label(o, "%s\n$%d" % [it["name"], it["price"]], Vector3(0, 0.38, 0), 48, Color(1, 0.9, 0.5), 0.0035, 8)
+		lb.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		var hint := "Comprar %s ($%d)%s" % [it["name"], it["price"], " · ILEGAL: que no te vea la policía" if it["illegal"] else ""]
+		Btn3D.make(o, Vector3(0.3, 0.42, 0.3), Vector3(0, 0.2, 0), "", Color.TRANSPARENT, func() -> void: buy(id), hint)
+
+
+static func buy(id: String) -> void:
+	var it: Dictionary = ITEMS[id]
+	if not Game.pay(it["price"]):
+		return
+	Sfx.play("coin")
+	Game.player.give(id)
+	Game.say("%s en la mano · Q o clic derecho para consumir · G para tirar%s" % [it["name"], ". ¡Escóndelo de la policía!" if it["illegal"] else ""])
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2

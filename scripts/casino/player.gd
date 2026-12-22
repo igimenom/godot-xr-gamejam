@@ -64,12 +64,15 @@ func setup(main: Node3D) -> void:
 	vr_toast.no_depth_test = true
 	vr_toast.width = 700.0
 	vr_toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+<<<<<<< HEAD
 	vr_toast.visible = false
 	# Los textos de interfaz se dibujan DESPUÉS de la esfera de efectos (prioridad 100),
 	# así no se tiñen del color de la droga ni quedan con un contorno raro.
 	for l in [wrist, vr_toast]:
 		l.render_priority = 121
 		l.outline_render_priority = 120
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var sph := MeshInstance3D.new()
 	var sm := SphereMesh.new()
 	sm.radius = 0.3
@@ -85,6 +88,7 @@ func setup(main: Node3D) -> void:
 	Game.toast.connect(_on_toast)
 
 
+<<<<<<< HEAD
 var _hand_scale := 1.0
 
 
@@ -100,6 +104,8 @@ func set_hand_scale(s: float) -> void:
 			h.scale = Vector3.ONE * s
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func teleport(p: Vector3, new_yaw: float) -> void:
 	body.teleport(Transform3D(Basis(Vector3.UP, new_yaw), p))
 	body.velocity = Vector3.ZERO
@@ -119,6 +125,7 @@ func _hand() -> Node3D:
 	return hand_r if xr else hand_l
 
 
+<<<<<<< HEAD
 func _robbing() -> bool:
 	return Game.robo != null and Game.robo.active
 
@@ -136,14 +143,24 @@ func _on_rc(n: String) -> void:
 			else:
 				consume()
 		"primary_click": stash()
+=======
+func _on_rc(n: String) -> void:
+	if Game.in_menu:
+		return
+	if n == "by_button":
+		consume()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func _on_lc(n: String) -> void:
 	if Game.in_menu:
 		return
+<<<<<<< HEAD
 	if _robbing() and n == "ax_button":
 		Game.robo.press()
 		return
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	match n:
 		"ax_button": steal_requested.emit()
 		"by_button": bribe_requested.emit()
@@ -152,21 +169,29 @@ func _on_lc(n: String) -> void:
 func handle_input(e: InputEvent) -> void:
 	if Game.in_menu or xr:
 		return
+<<<<<<< HEAD
 	if _robbing():
 		var click: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 		if click or e.is_action_pressed("interact") or e.is_action_pressed("steal"):
 			Game.robo.press()
 		return
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if e is InputEventMouseButton and e.pressed:
 		if e.button_index == MOUSE_BUTTON_LEFT:
 			if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not locked:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+<<<<<<< HEAD
 			elif Game.hover and is_instance_valid(Game.hover):
 				activate()
 			elif grabbed != null:
 				rip_grabbed()
 			elif Game.held_id == "" and Game.weapons:
 				Game.weapons.desktop_punch()
+=======
+			else:
+				activate()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		elif e.button_index == MOUSE_BUTTON_RIGHT:
 			consume()
 	elif e.is_action_pressed("interact"):
@@ -174,6 +199,7 @@ func handle_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("consume"):
 		consume()
 	elif e.is_action_pressed("drop"):
+<<<<<<< HEAD
 		stash()
 	elif e.is_action_pressed("grab"):
 		toggle_grab()
@@ -181,12 +207,16 @@ func handle_input(e: InputEvent) -> void:
 		draw_grenade()
 	elif e is InputEventKey and e.pressed and not e.echo and e.physical_keycode >= KEY_1 and e.physical_keycode <= KEY_4 and Game.holsters:
 		Game.holsters.draw(Holsters.SLOTS[e.physical_keycode - KEY_1])
+=======
+		drop()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	elif e.is_action_pressed("steal"):
 		steal_requested.emit()
 	elif e.is_action_pressed("bribe"):
 		bribe_requested.emit()
 
 
+<<<<<<< HEAD
 ## PC: saca una granada de la bandolera del pecho (tecla 5). Lo que llevabas va a su funda.
 func draw_grenade() -> void:
 	if Game.held_id == "granada":
@@ -199,12 +229,15 @@ func draw_grenade() -> void:
 	Game.say("Granada en la mano (quedan %d) · clic para lanzarla" % Game.grenades)
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func activate() -> void:
 	if Game.hover and is_instance_valid(Game.hover):
 		Game.hover.activate()
 
 
 ## Al comprar, el objeto aparece en la mano derecha (en el PC, abajo a la derecha de la vista).
+<<<<<<< HEAD
 ## Si ya llevas un arma, se guarda sola en su funda (o cae al suelo si no cabe).
 ## En VR las armas no van "a la mano": aparecen flotando delante para que las cojas por la empuñadura.
 func give(id: String) -> void:
@@ -232,6 +265,13 @@ func give_raw(id: String) -> void:
 		held_node.scale = Vector3.ONE
 	else:
 		held_node.scale = Vector3.ONE * (1.2 if xr else 1.6)
+=======
+func give(id: String) -> void:
+	drop(true)
+	Game.held_id = id
+	held_node = Shop.model(id)
+	held_node.scale = Vector3.ONE * (1.2 if xr else 1.6)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	_hand().add_child(held_node)
 	Game.changed.emit()
 
@@ -249,11 +289,14 @@ func drop(silent := false) -> void:
 func consume() -> void:
 	if Game.held_id == "" or _consuming or held_node == null:
 		return
+<<<<<<< HEAD
 	if Game.held_is_weapon():
 		Game.weapons.reload()
 		return
 	if not Shop.consumable(Game.held_id):
 		return
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	_consuming = true
 	var id := Game.held_id
 	var n := held_node
@@ -266,6 +309,7 @@ func consume() -> void:
 	_finish_consume(id)
 
 
+<<<<<<< HEAD
 var _sip := 0.0
 const SIP_TIME := 0.6
 
@@ -400,6 +444,8 @@ func stash() -> void:
 	drop()
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func _finish_consume(id: String) -> void:
 	Sfx.play("sniff" if id == "cocaina" or id == "marihuana" else "drink")
 	drop(true)
@@ -407,6 +453,7 @@ func _finish_consume(id: String) -> void:
 	_consuming = false
 
 
+<<<<<<< HEAD
 ## Sentarse: te quedas quieto en el sofá (puedes seguir mirando y usando las manos).
 ## Levántate cuando quieras: VR, botón A o empujar el stick izquierdo; PC, WASD o Espacio.
 var seated := false
@@ -433,6 +480,8 @@ func stand_up() -> void:
 	Game.say("Te levantas")
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 ## Bloquea al jugador frente a un punto (minijuego de fregar).
 func lock_at(stand: Vector3, look: Vector3) -> void:
 	locked = true
@@ -453,6 +502,7 @@ func unlock() -> void:
 func process(dt: float) -> void:
 	if Game.in_menu:
 		return
+<<<<<<< HEAD
 	_seat_t -= dt
 	if not xr:
 		cam.rotation = Vector3(pitch, 0, roll)
@@ -481,6 +531,26 @@ func process(dt: float) -> void:
 	for h in [lc.get_node_or_null("LeftHand"), rc.get_node_or_null("RightHand"), lc.get_node_or_null("DedoIndice"), rc.get_node_or_null("DedoIndice")]:
 		if h:
 			h.visible = xr
+=======
+	if not xr:
+		cam.rotation = Vector3(pitch, 0, roll)
+		_update_hover()
+	else:
+		# En VR: acercar el objeto a la boca lo consume
+		if held_node and not _consuming and rc.global_position.distance_to(cam.global_position + cam.global_basis.y * -0.1) < 0.16:
+			_consuming = true
+			_finish_consume(Game.held_id)
+		_toast_t -= dt
+		vr_toast.modulate.a = clampf(_toast_t, 0.0, 1.0)
+	_wrist_t -= dt
+	if _wrist_t <= 0.0:
+		_wrist_t = 0.25
+		var held: String = "" if Game.held_id == "" else "\nMano: " + Shop.ITEMS[Game.held_id]["name"]
+		var h: String = "" if Game.hover == null or not is_instance_valid(Game.hover) else "\n> " + str(Game.hover.hint)
+		wrist.text = "$%d  %s%s\n%s%s" % [Game.money, "★".repeat(Game.wanted), held, Game.effects.status_text(), h]
+	wrist.visible = xr
+	vr_toast.visible = xr
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	pointer.visible = xr
 	pointer.enabled = xr
 
@@ -501,6 +571,7 @@ func _update_hover() -> void:
 			target.hover(true)
 
 
+<<<<<<< HEAD
 ## Fundido del aviso. Label3D NO aplica la transparencia de "modulate" al contorno
 ## (usa solo outline_modulate), por eso hay que bajar los dos y ocultarlo al terminar.
 func _update_toast(dt: float) -> void:
@@ -522,4 +593,8 @@ func _on_toast(t: String) -> void:
 	vr_toast.modulate.a = 1.0
 	vr_toast.outline_modulate.a = 0.85
 	vr_toast.visible = xr
+=======
+func _on_toast(t: String) -> void:
+	vr_toast.text = t
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	_toast_t = 3.5

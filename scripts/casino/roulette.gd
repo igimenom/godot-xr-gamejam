@@ -36,6 +36,7 @@ func _init(chip_values := [5, 25, 100], mx := 1000) -> void:
 	max_total = mx
 
 
+<<<<<<< HEAD
 var _board_lines := []
 
 
@@ -65,12 +66,17 @@ func _update_board() -> void:
 		l.position.x = 0.0 if n == 0 else (-0.08 if red(n) else 0.08)
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 static func red(n: int) -> bool:
 	return RED.has(n)
 
 
 func _ready() -> void:
+<<<<<<< HEAD
 	add_to_group("juego")
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var top := Table.build(self, 4.4, 2.8, Color(0.04, 0.32, 0.14), "RULETA", "Fichas $%d-$%d · Máx $%d en mesa" % [chips[0], chips[-1], max_total])
 	if _board_vp == null:
 		_board_vp = Painter.make(Game, Vector2i(1400, 460), _draw_board)
@@ -104,6 +110,7 @@ func _ready() -> void:
 	ball = B.sphere(self, 0.018, WHEEL + Vector3(0.5, top + 0.15, 0), B.mat(Color(1, 1, 1), 0.4))
 	guide = B.box(self, Vector3(C, 0.004, C), Vector3.ZERO, B.unlit(Color(1, 0.9, 0.2), 0.45))
 	guide.visible = false
+<<<<<<< HEAD
 	# Marcador del número ganador: un "dolly" de cristal (no parece una ficha)
 	var glass := StandardMaterial3D.new()
 	glass.albedo_color = Color(0.85, 0.95, 1.0, 0.45)
@@ -116,6 +123,10 @@ func _ready() -> void:
 	marker = B.cyl(self, 0.012, 0.045, 0.09, Vector3.ZERO, glass, 12)
 	marker.visible = false
 	_build_board(top)
+=======
+	marker = B.cyl(self, 0.05, 0.05, 0.05, Vector3.ZERO, B.mat(Color(1, 1, 1), 0.5), 12)
+	marker.visible = false
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	status = B.label(self, "Haz tus apuestas", Vector3(0, 1.5, -1.1), 48, Color(1, 1, 1), 0.003, 8)
 	_make_cells(top)
 	var btns := Table.buttons(self, 1.3, [
@@ -315,15 +326,24 @@ func _resolve(n: int) -> void:
 	_clear(false)
 	Game.add_money(win)
 	history.push_front(n)
+<<<<<<< HEAD
 	if history.size() > 10:
 		history.pop_back()
 	_update_board()
+=======
+	if history.size() > 8:
+		history.pop_back()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var col := "VERDE" if n == 0 else ("ROJO" if red(n) else "NEGRO")
 	status.text = "Sale el %d %s · %s\nÚltimos: %s" % [n, col, ("¡Ganas $%d!" % win) if win > 0 else "Pierdes $%d" % spent, " ".join(history.map(func(x): return str(x)))]
 	Game.say("Ruleta: sale el %d %s%s" % [n, col, (" · +$%d" % win) if win > 0 else ""])
 	Sfx.play("win" if win > 0 else "lose")
 	var mp := _cell_pos(0, 0, 1, 3) if n == 0 else _cell_pos(1 + (n - 1) / 3, 2 - (n - 1) % 3, 1, 1)
+<<<<<<< HEAD
 	marker.position = mp + Vector3(0, 0.945, 0)
+=======
+	marker.position = mp + Vector3(0, 0.92, 0)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	marker.visible = true
 
 

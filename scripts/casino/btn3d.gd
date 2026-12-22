@@ -9,7 +9,10 @@ const UI_LAYER := 1 << 22
 var hint := ""
 var action: Callable
 var enabled := true
+<<<<<<< HEAD
 var laser_only := false
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var mesh: MeshInstance3D
 var label: Label3D
 var shape: CollisionShape3D
@@ -27,6 +30,7 @@ static func make(parent: Node, size: Vector3, pos: Vector3, text: String, color:
 	return b
 
 
+<<<<<<< HEAD
 ## Botón de compra: solo se activa apuntando con el láser y apretando el gatillo.
 static func make_buy(parent: Node, size: Vector3, pos: Vector3, text: String, color: Color, cb: Callable, hint_text := "") -> Btn3D:
 	var b := make(parent, size, pos, text, color, cb, hint_text)
@@ -34,6 +38,8 @@ static func make_buy(parent: Node, size: Vector3, pos: Vector3, text: String, co
 	return b
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func setup(size: Vector3, text: String, color: Color, cb: Callable, hint_text: String) -> void:
 	collision_layer = UI_LAYER
 	collision_mask = 0
@@ -78,9 +84,12 @@ func pointer_event(e: XRToolsPointerEvent) -> void:
 				Game.hover = null
 			hover(false)
 		XRToolsPointerEvent.Type.PRESSED:
+<<<<<<< HEAD
 			# Comprar: solo con el láser + gatillo (rozarlo con el dedo no compra)
 			if laser_only and not (e.pointer is XRToolsFunctionPointer):
 				return
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			activate()
 
 
@@ -120,6 +129,7 @@ func set_enabled(v: bool) -> void:
 func show_btn(v: bool) -> void:
 	visible = v
 	shape.set_deferred("disabled", not v)
+<<<<<<< HEAD
 	if not v:
 		_release_hover()
 
@@ -134,3 +144,5 @@ func _release_hover() -> void:
 
 func _exit_tree() -> void:
 	_release_hover()
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2

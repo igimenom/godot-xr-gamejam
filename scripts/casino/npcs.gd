@@ -1,5 +1,6 @@
 class_name Npcs
 extends Node3D
+<<<<<<< HEAD
 ## Toda la gente del juego: peatones por clases, clientela y personal de cada local (porteros,
 ## barmans, crupieres, cajeros, bailarinas, camellos, cocineros, guardias...) y la policía.
 ## TODOS se pueden herir, matar, agarrar, desmembrar y saquear.
@@ -48,10 +49,16 @@ const ROUTES := [
 
 ## Personal y clientela registrados por city.gd / table.gd antes de crear este nodo.
 static var pending := []
+=======
+## Peatones (se les puede robar la cartera) y policía.
+## La policía te detiene si te ve con droga en la mano, si vas visiblemente colocado
+## o si cometes delitos (robos, atracos). Te puedes escapar o sobornarles.
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 var peds := []
 var cops := []
 var cashiers := []
+<<<<<<< HEAD
 var dealer_spot: Node3D
 var robo: Robo
 var weapons: Weapons
@@ -201,10 +208,60 @@ func living_cops() -> int:
 
 # ---------------------------------------------------------------- bucle
 
+=======
+var _scan := 0.0
+var _escape := 0.0
+var _suspicion := 0.0
+var _drunk_warned := 0.0
+
+
+func _ready() -> void:
+	var jackets := [Color(0.75, 0.2, 0.2), Color(0.2, 0.45, 0.75), Color(0.55, 0.25, 0.6), Color(0.1, 0.55, 0.45), Color(0.8, 0.4, 0.1), Color(0.9, 0.8, 0.2), Color(0.9, 0.9, 0.9), Color(0.2, 0.2, 0.2)]
+	var hairs := [Color(0.1, 0.07, 0.05), Color(0.4, 0.25, 0.1), Color(0.85, 0.7, 0.4), Color(0.6, 0.6, 0.6)]
+	var skins := [Color(0.93, 0.74, 0.58), Color(0.7, 0.5, 0.35), Color(0.45, 0.3, 0.2), Color(0.98, 0.82, 0.7)]
+	for i in 18:
+		var g := B.human(jackets[i % jackets.size()], Color(0.15, 0.15, 0.25), hairs[i % hairs.size()], skins[i % skins.size()])
+		var side := -1.0 if i % 2 == 0 else 1.0
+		g.position = Vector3(side * randf_range(13.6, 15.4), 0, randf_range(-40.0, 50.0))
+		add_child(g)
+		B.cull(g, 60.0)
+		peds.append({"g": g, "dir": 1.0 if randf() < 0.5 else -1.0, "speed": randf_range(1.0, 1.6), "t": randf() * 6.0, "pause": randf_range(3.0, 12.0), "phone": 0.0, "cd": 0.0, "flee": 0.0})
+	var routes := [
+		[Vector3(-14.5, 0, 48), Vector3(-14.5, 0, -40)],
+		[Vector3(14.5, 0, -40), Vector3(14.5, 0, 48)],
+		[Vector3(17.5, 0, -21), Vector3(14.0, 0, -21), Vector3(14.0, 0, 10), Vector3(14.0, 0, -35)],
+	]
+	for i in 3:
+		var body := CharacterBody3D.new()
+		body.collision_layer = 4
+		body.collision_mask = 1
+		var cs := CollisionShape3D.new()
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.3
+		cap.height = 1.7
+		cs.shape = cap
+		cs.position.y = 0.85
+		body.add_child(cs)
+		var model := B.human(Color(0.1, 0.2, 0.5), Color(0.08, 0.1, 0.25), Color(0.05, 0.05, 0.08))
+		B.box(model, Vector3(0.36, 0.1, 0.36), Vector3(0, 1.77, 0), B.mat(Color(0.05, 0.08, 0.2)))
+		B.box(model, Vector3(0.1, 0.08, 0.02), Vector3(0.12, 1.3, 0.14), B.mat(Color(1, 0.85, 0.3), 1.5))
+		body.add_child(model)
+		var siren := AudioStreamPlayer3D.new()
+		siren.stream = Sfx.loop("siren")
+		siren.unit_size = 6.0
+		siren.volume_db = -10.0
+		body.add_child(siren)
+		add_child(body)
+		body.global_position = routes[i][0]
+		cops.append({"body": body, "model": model, "route": routes[i], "wp": 1, "t": 0.0, "siren": siren, "stuck": 0.0, "side": 0.0, "last": body.global_position})
+
+
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func _physics_process(dt: float) -> void:
 	if Game.in_menu or Game.player == null:
 		return
 	var pp: Vector3 = Game.player.global_position
+<<<<<<< HEAD
 	var party: bool = Game.effects != null and Game.effects.i("mdma") > 0.5
 	_update_bleeding(dt)
 	_update_falls(dt)
@@ -246,6 +303,11 @@ func _physics_process(dt: float) -> void:
 				l.rotation.x = sin(p["t"]) * 0.3
 			continue
 		g.position.y = 0.0
+=======
+	for p in peds:
+		var g: Node3D = p["g"]
+		p["cd"] = maxf(0.0, p["cd"] - dt)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		if p["phone"] > 0.0:
 			p["phone"] -= dt
 			g.get_meta("arms")[1].rotation.x = -2.4
@@ -257,6 +319,7 @@ func _physics_process(dt: float) -> void:
 		if p["pause"] <= 0.0:
 			p["pause"] = randf_range(8.0, 18.0)
 			p["phone"] = randf_range(2.0, 4.0)
+<<<<<<< HEAD
 		var spd: float = p["speed"] * (2.8 if p["flee"] > 0.0 else 1.0)
 		p["flee"] = maxf(0.0, p["flee"] - dt)
 		var ahead := g.position + Vector3(0, 0, p["dir"] * 1.0)
@@ -270,11 +333,20 @@ func _physics_process(dt: float) -> void:
 			p["dir"] = -p["dir"]
 		else:
 			g.position += step
+=======
+		var spd: float = p["speed"] * (2.6 if p["flee"] > 0.0 else 1.0)
+		p["flee"] = maxf(0.0, p["flee"] - dt)
+		var ahead := g.position + Vector3(0, 0, p["dir"] * 1.0)
+		if ahead.distance_to(Vector3(pp.x, 0, pp.z)) < 0.9:
+			spd = 0.0
+		g.position.z += p["dir"] * spd * dt
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		if g.position.z > 50.0 or g.position.z < -42.0:
 			p["dir"] = -p["dir"]
 		g.rotation.y = 0.0 if p["dir"] > 0.0 else PI
 		p["t"] += dt * spd * 5.0
 		B.walk(g, p["t"], 0.7 if spd > 0.0 else 0.0)
+<<<<<<< HEAD
 	_update_mugging(dt, pp)
 	_update_cops(dt, pp)
 
@@ -310,14 +382,22 @@ func _blocked(g: Node3D, step: Vector3) -> bool:
 	return not _los(from, from + flat + flat.normalized() * 0.35)
 
 
+=======
+	_update_cops(dt, pp)
+
+
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func _los(from: Vector3, to: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(from, to, 1)
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 
 func _cop_sees(c: Dictionary, pp: Vector3, max_d: float) -> bool:
+<<<<<<< HEAD
 	if c["down"] > 0.0 or c["dead"] or c["held"]:
 		return false
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var b: CharacterBody3D = c["body"]
 	var d := b.global_position.distance_to(pp)
 	if d > max_d:
@@ -329,6 +409,7 @@ func _cop_sees(c: Dictionary, pp: Vector3, max_d: float) -> bool:
 	return _los(b.global_position + Vector3(0, 1.6, 0), pp + Vector3(0, 1.4, 0))
 
 
+<<<<<<< HEAD
 func _guard_sees(p: Dictionary, pp: Vector3) -> bool:
 	if not p["guard"] or p["dead"] or p["down"] > 0.0 or p["held"]:
 		return false
@@ -494,14 +575,53 @@ func _update_cops(dt: float, pp: Vector3) -> void:
 			target = pp
 			spd = chase_speed()
 			halt = _react > 0.0
+=======
+func _update_cops(dt: float, pp: Vector3) -> void:
+	_scan -= dt
+	_drunk_warned -= dt
+	var fx: Effects = Game.effects
+	if _scan <= 0.0:
+		_scan = 0.4
+		if Game.wanted == 0:
+			for c in cops:
+				if Game.held_is_illegal() and _cop_sees(c, pp, 12.0):
+					Game.add_wanted(2)
+					Sfx.play("alarm")
+					Game.say("¡ALTO, POLICÍA! Te han visto con %s en la mano" % Shop.ITEMS[Game.held_id]["name"])
+					break
+				if fx.visibly_high() and _cop_sees(c, pp, 7.0):
+					_suspicion += 0.4
+					if _suspicion > 1.6:
+						_suspicion = 0.0
+						Game.add_wanted(1)
+						Sfx.play("alarm")
+						Game.say("El policía nota que vas colocado: ¡te persigue!")
+						break
+				elif fx.alcohol > 0.7 and _drunk_warned <= 0.0 and _cop_sees(c, pp, 5.0):
+					_drunk_warned = 30.0
+					Game.say("Policía: «Váyase a casa a dormirla, caballero»")
+	var chasing := Game.wanted > 0
+	var any_close := false
+	for c in cops:
+		var b: CharacterBody3D = c["body"]
+		var target: Vector3
+		var spd := 1.6
+		if chasing:
+			target = pp
+			spd = 3.6 + Game.wanted * 0.7
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		else:
 			target = c["route"][c["wp"]]
 			if b.global_position.distance_to(target) < 1.0:
 				c["wp"] = (c["wp"] + 1) % c["route"].size()
+<<<<<<< HEAD
 			halt = _alert_t > 0.0 and c == _alert_cop
 			if halt:
 				target = pp
 		if not c["siren"].playing and chasing and not halt:
+=======
+		if not c["siren"].playing and chasing:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			c["siren"].play()
 		elif c["siren"].playing and not chasing:
 			c["siren"].stop()
@@ -509,6 +629,7 @@ func _update_cops(dt: float, pp: Vector3) -> void:
 		to.y = 0.0
 		var dist := to.length()
 		var dir := to.normalized()
+<<<<<<< HEAD
 		var sees := false
 		if shooting and dist < 26.0:
 			sees = _los(b.global_position + Vector3(0, 1.6, 0), pp + Vector3(0, 1.3, 0))
@@ -545,11 +666,37 @@ func _update_cops(dt: float, pp: Vector3) -> void:
 			if dist < LOSE_SIGHT and _los(b.global_position + Vector3(0, 1.6, 0), pp + Vector3(0, 1.4, 0)):
 				any_close = true
 	_update_guards(dt, pp)
+=======
+		if c["side"] > 0.0:
+			c["side"] -= dt
+			dir = (dir + dir.cross(Vector3.UP) * 1.2).normalized()
+		b.velocity = Vector3(dir.x * spd, b.velocity.y - 14.0 * dt, dir.z * spd)
+		if b.is_on_floor():
+			b.velocity.y = 0.0
+		b.move_and_slide()
+		c["stuck"] += dt
+		if c["stuck"] > 1.0:
+			if b.global_position.distance_to(c["last"]) < spd * 0.3:
+				c["side"] = 1.2
+			c["stuck"] = 0.0
+			c["last"] = b.global_position
+		if dir.length() > 0.1:
+			c["model"].rotation.y = atan2(dir.x, dir.z)
+		c["t"] += dt * spd * 4.0
+		B.walk(c["model"], c["t"], 0.8)
+		if chasing:
+			if dist < 1.4:
+				_arrest()
+				return
+			if dist < 28.0 and _los(b.global_position + Vector3(0, 1.6, 0), pp + Vector3(0, 1.4, 0)):
+				any_close = true
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if chasing:
 		if any_close:
 			_escape = 0.0
 		else:
 			_escape += dt
+<<<<<<< HEAD
 			if _escape > ESCAPE_TIME:
 				_escape = 0.0
 				Game.add_wanted(-1)
@@ -604,11 +751,22 @@ func _update_guards(dt: float, pp: Vector3) -> void:
 func _arrest() -> void:
 	var drug := Game.held_is_illegal()
 	var armed := Game.confiscate_weapons()
+=======
+			if _escape > 10.0:
+				_escape = 0.0
+				Game.add_wanted(-1)
+				Game.say("Les estás dando esquinazo" if Game.wanted > 0 else "Has despistado a la policía")
+
+
+func _arrest() -> void:
+	var drug := Game.held_is_illegal()
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var fine := 100 * Game.wanted + (150 if drug else 0)
 	var paid := mini(fine, Game.money)
 	Game.add_money(-paid)
 	if drug:
 		Game.player.drop(true)
+<<<<<<< HEAD
 	Game.clear_wanted()
 	_prev_wanted = 0
 	_escape = 0.0
@@ -1113,6 +1271,20 @@ func _mug_result(p: Dictionary, ok: bool) -> void:
 func try_steal() -> void:
 	if robo == null or robo.active:
 		return
+=======
+	Game.effects.clear_illegal()
+	Game.clear_wanted()
+	_escape = 0.0
+	Game.player.teleport(Game.STATION_SPAWN, -PI / 2)
+	for c in cops:
+		c["body"].global_position = c["route"][0]
+		c["wp"] = 1
+	Sfx.play("deny")
+	Game.say("¡DETENIDO! Multa de $%d%s. Sales de comisaría." % [paid, " y droga requisada" if drug else ""])
+
+
+func try_steal() -> void:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var pp: Vector3 = Game.player.global_position
 	for h in cashiers:
 		var hp: Vector3 = h["node"].to_global(h["local"])
@@ -1120,6 +1292,7 @@ func try_steal() -> void:
 			if Game.time < h["cd"]:
 				Game.say("La caja está vacía. Vuelve más tarde")
 				return
+<<<<<<< HEAD
 			Game.say("Fuerzas la cerradura de la caja: acierta 3 veces")
 			robo.start("caja", func(ok: bool) -> void: _caja_result(h, ok))
 			return
@@ -1149,6 +1322,18 @@ func try_steal() -> void:
 	for p in peds:
 		if p["dead"] or p["static"]:
 			continue
+=======
+			var v := randi_range(150, 450)
+			Game.add_money(v)
+			Game.add_wanted(2)
+			h["cd"] = Game.time + 120.0
+			Sfx.play("alarm")
+			Game.say("¡Atraco a la caja! +$%d · ¡Salta la alarma!" % v)
+			return
+	var best = null
+	var bd := 1.9
+	for p in peds:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		var d: float = p["g"].global_position.distance_to(pp)
 		if d < bd:
 			bd = d
@@ -1159,6 +1344,7 @@ func try_steal() -> void:
 	if best["cd"] > 0.0:
 		Game.say("Ya le has robado: va con la mano en el bolsillo")
 		return
+<<<<<<< HEAD
 	best["frozen"] = true
 	robo.start("cartera", func(ok: bool) -> void: _wallet_result(best, ok))
 
@@ -1205,12 +1391,38 @@ func _caja_result(h: Dictionary, ok: bool) -> void:
 		Game.add_wanted(2)
 		Sfx.play("alarm")
 		Game.say("¡Fallas la cerradura y SALTA LA ALARMA! ★ +2")
+=======
+	best["cd"] = 60.0
+	best["flee"] = 6.0
+	var fx: Effects = Game.effects
+	var witness := false
+	for c in cops:
+		if _cop_sees(c, pp, 15.0):
+			witness = true
+	if randf() < 0.7 + fx.steal_bonus():
+		var v := int(randi_range(15, 80) * (1.0 + 0.5 * fx.i("esteroides")))
+		Game.add_money(v)
+		Sfx.play("steal")
+		if witness:
+			Game.add_wanted(1)
+			Game.say("Cartera robada (+$%d)... ¡pero un policía lo ha visto!" % v)
+		elif randf() < 0.25:
+			Game.add_wanted(1)
+			Game.say("Cartera robada (+$%d). «¡Al ladrón!»" % v)
+		else:
+			Game.say("Cartera robada: +$%d" % v)
+	else:
+		Game.add_wanted(1)
+		Sfx.play("deny")
+		Game.say("¡Te ha pillado! «¡Socorro, policía!»")
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func try_bribe() -> void:
 	if Game.wanted == 0:
 		Game.say("Nadie te busca")
 		return
+<<<<<<< HEAD
 	if Game.wanted >= 4:
 		Game.say("Con el SWAT y el ejército detrás, nadie acepta sobornos")
 		return
@@ -1238,3 +1450,15 @@ func _bribed(msg: String) -> void:
 	_react = 0.0
 	Sfx.play("cash")
 	Game.say(msg)
+=======
+	var pp: Vector3 = Game.player.global_position
+	for c in cops:
+		if c["body"].global_position.distance_to(pp) < 4.0:
+			var cost := 100 + 100 * Game.wanted
+			if Game.pay(cost):
+				Game.clear_wanted()
+				Sfx.play("cash")
+				Game.say("El agente se guarda $%d y mira hacia otro lado" % cost)
+			return
+	Game.say("Acércate a un policía para sobornarlo")
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2

@@ -12,6 +12,7 @@ var wanted := 0
 var held_id := ""
 var player
 var effects: Node
+<<<<<<< HEAD
 var robo: Node
 var weapons: Node
 var holsters: Node
@@ -169,6 +170,8 @@ func claim_bonus(casino: String, amount: int) -> bool:
 	Sfx.play("bonus")
 	say("¡Bono diario de %s: +$%d! (%s)" % [casino, amount, clock_text()])
 	return true
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var hover: Object
 var font: Font
 var in_menu := true
@@ -188,6 +191,7 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	if not in_menu:
 		time += dt
+<<<<<<< HEAD
 		_hurt_t -= dt
 		damage_flash = maxf(0.0, damage_flash - dt * 1.5)
 		if _hurt_t <= 0.0 and health < 100.0:
@@ -261,6 +265,8 @@ func confiscate_weapons() -> int:
 		n += 1
 		grenades = 0
 	return n
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func _setup_input() -> void:
@@ -269,7 +275,11 @@ func _setup_input() -> void:
 		"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 		"sprint": [KEY_SHIFT], "jump": [KEY_SPACE], "interact": [KEY_E],
 		"steal": [KEY_F], "bribe": [KEY_H], "consume": [KEY_Q], "drop": [KEY_G],
+<<<<<<< HEAD
 		"camera": [KEY_V], "menu": [KEY_ESCAPE], "grab": [KEY_T],
+=======
+		"camera": [KEY_V], "menu": [KEY_ESCAPE],
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	}
 	for action in map:
 		if not InputMap.has_action(action):
@@ -315,6 +325,7 @@ func held_is_illegal() -> bool:
 	return held_id != "" and Shop.ITEMS[held_id]["illegal"]
 
 
+<<<<<<< HEAD
 ## ¿Llevas un arma en la mano? (PC: la de la mano; VR: alguna arma física empuñada)
 func held_is_weapon() -> bool:
 	if player and player.xr and hands:
@@ -322,11 +333,17 @@ func held_is_weapon() -> bool:
 	return held_id != "" and Shop.ITEMS[held_id].get("weapon", false)
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func save_game() -> void:
 	if player == null:
 		return
 	var p: Vector3 = player.global_position
+<<<<<<< HEAD
 	var d := {"money": money, "wanted": wanted, "pos": [p.x, p.y, p.z], "yaw": player.yaw, "time": time, "bonus": bonus_claimed, "slots": holsters.slots if holsters else {}, "grenades": grenades, "armor": armor}
+=======
+	var d := {"money": money, "wanted": wanted, "pos": [p.x, p.y, p.z], "yaw": player.yaw}
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		say("No se pudo guardar")
@@ -345,6 +362,7 @@ func load_game() -> bool:
 		return false
 	money = int(d.get("money", 200))
 	wanted = int(d.get("wanted", 0))
+<<<<<<< HEAD
 	time = float(d.get("time", time))
 	grenades = clampi(int(d.get("grenades", 0)), 0, MAX_GRENADES)
 	armor = clampf(float(d.get("armor", 0.0)), 0.0, 100.0)
@@ -357,6 +375,8 @@ func load_game() -> bool:
 		for s in sl:
 			if holsters.slots.has(s) and (sl[s] == "" or Weapons.DATA.has(sl[s])):
 				holsters.put(s, sl[s])
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var pos: Array = d.get("pos", [-13.8, 0, 45])
 	if player:
 		player.teleport(Vector3(pos[0], pos[1], pos[2]), float(d.get("yaw", 0.0)))

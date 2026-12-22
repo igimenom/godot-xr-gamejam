@@ -17,10 +17,16 @@ static func build(g: Node3D, w: float, d: float, felt: Color, title: String, lim
 	B.box(sign_node, Vector3(1.9, 0.5, 0.06), Vector3.ZERO, B.mat(Color(0.08, 0.04, 0.12)))
 	B.label(sign_node, title, Vector3(0, 0.08, 0.04), 64, Color(1, 0.85, 0.4), 0.004, 8)
 	B.label(sign_node, limits, Vector3(0, -0.13, 0.04), 40, Color(1, 1, 1), 0.0035, 6)
+<<<<<<< HEAD
 	var dealer := People.make("crupier")
 	dealer.position = Vector3(0, 0, -d / 2 - 0.35)
 	g.add_child(dealer)
 	Npcs.register(dealer, "crupier", {"role": "crupier", "loot": 100})
+=======
+	var dealer := B.human(Color(0.45, 0.05, 0.1), Color(0.05, 0.05, 0.05), Color(0.15, 0.08, 0.03))
+	dealer.position = Vector3(0, 0, -d / 2 - 0.35)
+	g.add_child(dealer)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	for a in dealer.get_meta("arms"):
 		a.rotation.x = -0.6
 	return 0.89

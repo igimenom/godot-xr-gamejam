@@ -1,6 +1,7 @@
 class_name City
 extends RefCounted
 ## Construye el Strip: calle, aceras, farolas, palmeras, fuentes, skyline y todos los edificios.
+<<<<<<< HEAD
 ## Cada local tiene su gente (personal y clientela del "calibre" del sitio) registrada en Npcs.
 ## Detrás de los edificios hay un callejón trasero estrecho con contenedores, cajas y furgonetas
 ## para esconderse de la policía, y una valla que marca el límite del mapa.
@@ -24,6 +25,24 @@ const SKIN_DANCER := Color(0.92, 0.72, 0.6)
 
 static func build(root: Node3D) -> Dictionary:
 	var info := {"doors": [], "cashiers": [], "anim": [], "bulbs": [], "heists": [], "dancers": [], "booths": []}
+=======
+## Devuelve info con puertas (porteros), cajas (atracos) y animaciones.
+
+const CASINOS := [
+	{"name": "EL SÓTANO OXIDADO", "pos": Vector3(-26, 0, 20), "yaw": PI / 2, "w": 16.0, "d": 16.0, "h": 8.0, "col": Color(1, 0.55, 0.1), "wall": Color(0.3, 0.17, 0.12), "style": "rust", "min": 0,
+		"games": [["roul", Vector3(2.0, 0, -1.5), [1, 5, 25], 300]], "slots": 3, "slot_max": 10},
+	{"name": "NEÓN TRÉBOL", "pos": Vector3(27, 0, 20), "yaw": -PI / 2, "w": 18.0, "d": 18.0, "h": 26.0, "col": Color(0, 0.95, 1), "wall": Color(0.07, 0.07, 0.2), "style": "neon", "min": 0,
+		"games": [["bj", Vector3(2.5, 0, -3.5), 10, 250], ["poker", Vector3(2.5, 0, 2.5), 10]], "slots": 4, "slot_max": 25},
+	{"name": "CLUB DORADO ROYALE", "pos": Vector3(-28, 0, -22), "yaw": PI / 2, "w": 20.0, "d": 20.0, "h": 16.0, "col": Color(1, 0.78, 0.25), "wall": Color(0.3, 0.22, 0.12), "style": "deco", "min": 500,
+		"games": [["roul", Vector3(2.5, 0, -4.0), [25, 100, 500], 2000], ["bj", Vector3(2.5, 0, 3.0), 25, 500]], "slots": 4, "slot_max": 50},
+	{"name": "GRAN PALACIO IMPERIAL", "pos": Vector3(0, 0, -68), "yaw": 0.0, "w": 34.0, "d": 30.0, "h": 18.0, "col": Color(1, 0.9, 0.6), "wall": Color(0.9, 0.9, 0.94), "style": "palace", "min": 1000,
+		"games": [["bj", Vector3(-8, 0, -3), 50, 2000], ["roul", Vector3(8, 0, -3), [25, 100, 500], 5000], ["poker", Vector3(0, 0, -9), 50]], "slots": 6, "slot_max": 50},
+]
+
+
+static func build(root: Node3D) -> Dictionary:
+	var info := {"doors": [], "cashiers": [], "anim": [], "bulbs": []}
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	_ground(root)
 	_street(root, info)
 	_skyline(root, info)
@@ -31,6 +50,7 @@ static func build(root: Node3D) -> Dictionary:
 		_casino(root, s, info)
 	_diner(root, info)
 	_lounge(root, info)
+<<<<<<< HEAD
 	_alley(root, info)
 	_armory(root, info)
 	_club(root, info)
@@ -38,10 +58,16 @@ static func build(root: Node3D) -> Dictionary:
 	_station(root, info)
 	_console(root, info)
 	_backlots(root)
+=======
+	_alley(root)
+	_station(root, info)
+	_console(root)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	_bounds(root)
 	return info
 
 
+<<<<<<< HEAD
 static func _person(parent: Node3D, cls: String, pos: Vector3, yaw: float, opts := {}, female := -1) -> Node3D:
 	var g := People.make(cls, female)
 	g.position = pos
@@ -53,6 +79,8 @@ static func _person(parent: Node3D, cls: String, pos: Vector3, yaw: float, opts 
 	return g
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 static func _ground(root: Node3D) -> void:
 	var g := StaticBody3D.new()
 	g.collision_layer = 1
@@ -67,6 +95,7 @@ static func _ground(root: Node3D) -> void:
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(400, 400)
 	m.mesh = pm
+<<<<<<< HEAD
 	m.material_override = B.tex("suelo_baldosas", Color(0.14, 0.14, 0.2), 0.12, 0.9)
 	g.add_child(m)
 
@@ -111,6 +140,24 @@ static func _street(root: Node3D, info: Dictionary) -> void:
 	var asphalt := B.tex("suelo_baldosas", Color(0.2, 0.2, 0.25), 0.15, 0.85)
 	B.box(root, Vector3(24, 0.02, 88), Vector3(0, 0.01, 16), asphalt)
 	var side := B.tex("suelo_baldosas", Color(0.55, 0.52, 0.62), 0.5, 0.8)
+=======
+	m.material_override = B.mat(Color(0.09, 0.09, 0.14), 0.0, 0.0, 0.9)
+	g.add_child(m)
+
+
+static func _bounds(root: Node3D) -> void:
+	for b in [[Vector3(0, 3, 92), Vector3(200, 6, 1)], [Vector3(0, 3, -96), Vector3(200, 6, 1)], [Vector3(96, 3, 0), Vector3(1, 6, 200)], [Vector3(-96, 3, 0), Vector3(1, 6, 200)]]:
+		var n := Node3D.new()
+		n.position = b[0]
+		root.add_child(n)
+		B.collider(n, b[1])
+
+
+static func _street(root: Node3D, info: Dictionary) -> void:
+	var asphalt := B.mat(Color(0.16, 0.16, 0.2), 0.0, 0.1, 0.8)
+	B.box(root, Vector3(24, 0.02, 88), Vector3(0, 0.01, 16), asphalt)
+	var side := B.mat(Color(0.35, 0.33, 0.42), 0.0, 0.0, 0.9)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	for s in [-1.0, 1.0]:
 		B.box(root, Vector3(4, 0.1, 104), Vector3(s * 14, 0.05, 6), side)
 		B.box(root, Vector3(0.12, 0.13, 104), Vector3(s * 12, 0.065, 6), B.mat(Color(0, 0.9, 1) if s < 0 else Color(1, 0.25, 0.65), 2.5))
@@ -148,7 +195,11 @@ static func _street(root: Node3D, info: Dictionary) -> void:
 	tm.bottom_radius = 0.22
 	tm.height = 1.25
 	tm.radial_segments = 8
+<<<<<<< HEAD
 	B.multi(root, tm, B.tex("madera", Color(0.6, 0.45, 0.3), 1.0, 0.9), trunks)
+=======
+	B.multi(root, tm, B.mat(Color(0.42, 0.3, 0.18), 0.0, 0.0, 0.9), trunks)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	B.multi(root, B.box_mesh(Vector3(0.45, 0.05, 2.0)), B.mat(Color(0.1, 0.55, 0.25), 0.15), leaves)
 	for fz in [-6.0, -34.0]:
 		_fountain(root, Vector3(0, 0, fz), info)
@@ -158,7 +209,11 @@ static func _fountain(root: Node3D, p: Vector3, info: Dictionary) -> void:
 	var g := Node3D.new()
 	g.position = p
 	root.add_child(g)
+<<<<<<< HEAD
 	B.cyl(g, 3.0, 3.2, 0.7, Vector3(0, 0.35, 0), B.tex("pared", Color(0.8, 0.8, 0.95), 0.6, 0.6), 24)
+=======
+	B.cyl(g, 3.0, 3.2, 0.7, Vector3(0, 0.35, 0), B.mat(Color(0.6, 0.6, 0.75), 0.0, 0.3, 0.4), 24)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	B.cyl(g, 2.75, 2.75, 0.08, Vector3(0, 0.72, 0), B.mat(Color(0.1, 0.6, 1.0), 1.5, 0.3, 0.1), 24)
 	B.cyl(g, 0.3, 0.45, 1.6, Vector3(0, 1.3, 0), B.mat(Color(0.8, 0.8, 0.9), 0.0, 0.5, 0.3), 12)
 	B.collider(g, Vector3(6.2, 1.4, 6.2), Vector3(0, 0.7, 0))
@@ -195,12 +250,18 @@ static func _skyline(root: Node3D, info: Dictionary) -> void:
 	)
 
 
+<<<<<<< HEAD
 ## Carcasa con puerta doble en +Z local. back_door abre un paso en la pared del fondo.
 static func _shell(root: Node3D, pos: Vector3, yaw: float, w: float, d: float, h: float, wall: Material, inner_h: float, back_door := false) -> Node3D:
+=======
+## Carcasa con puerta doble en +Z local. Devuelve el grupo.
+static func _shell(root: Node3D, pos: Vector3, yaw: float, w: float, d: float, h: float, wall: Material, inner_h: float) -> Node3D:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var g := Node3D.new()
 	g.position = pos
 	g.rotation.y = yaw
 	root.add_child(g)
+<<<<<<< HEAD
 	if back_door:
 		var seg := (w - 2.6) / 2.0
 		B.box(g, Vector3(seg, h, 0.6), Vector3(-(w + 2.6) / 4.0, h / 2, -d / 2), wall, true)
@@ -208,6 +269,9 @@ static func _shell(root: Node3D, pos: Vector3, yaw: float, w: float, d: float, h
 		B.box(g, Vector3(2.8, h - 3.0, 0.6), Vector3(0, 3.0 + (h - 3.0) / 2, -d / 2), wall)
 	else:
 		B.box(g, Vector3(w, h, 0.6), Vector3(0, h / 2, -d / 2), wall, true)
+=======
+	B.box(g, Vector3(w, h, 0.6), Vector3(0, h / 2, -d / 2), wall, true)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	B.box(g, Vector3(0.6, h, d), Vector3(-w / 2, h / 2, 0), wall, true)
 	B.box(g, Vector3(0.6, h, d), Vector3(w / 2, h / 2, 0), wall, true)
 	var side := (w - 4.0) / 2.0
@@ -218,11 +282,16 @@ static func _shell(root: Node3D, pos: Vector3, yaw: float, w: float, d: float, h
 	if h > inner_h + 0.5:
 		B.box(g, Vector3(w, 0.3, d), Vector3(0, h + 0.15, 0), B.mat(Color(0.12, 0.12, 0.16)))
 	for k in [-1.0, 1.0]:
+<<<<<<< HEAD
 		var door := B.box(g, Vector3(1.9, 3.4, 0.1), Vector3(k * 2.6, 1.7, d / 2 + 0.8), B.tex("madera", Color(0.55, 0.35, 0.2), 1.0, 0.5))
+=======
+		var door := B.box(g, Vector3(1.9, 3.4, 0.1), Vector3(k * 2.6, 1.7, d / 2 + 0.8), B.mat(Color(0.2, 0.12, 0.06), 0.0, 0.4, 0.3))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		door.rotation.y = -k * 1.1
 	return g
 
 
+<<<<<<< HEAD
 ## Cartel con texto en un panel (para límites de la casa, efectos de drogas, planes...).
 static func _board(parent: Node3D, pos: Vector3, yaw: float, title: String, body: String, col: Color, size := Vector2(1.8, 1.6)) -> Label3D:
 	var n := Node3D.new()
@@ -239,17 +308,26 @@ static func _board(parent: Node3D, pos: Vector3, yaw: float, title: String, body
 	return lb
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 	var w: float = s["w"]
 	var d: float = s["d"]
 	var h: float = s["h"]
 	var col: Color = s["col"]
 	var ih := minf(h, 7.0)
+<<<<<<< HEAD
 	var wall_mat := B.tex("pared", s["wall"].lightened(0.3), 0.35, 0.7)
 	var g := _shell(root, s["pos"], s["yaw"], w, d, h, wall_mat, ih)
 	var interior := Node3D.new()
 	g.add_child(interior)
 	B.box(interior, Vector3(w - 0.6, 0.03, d - 0.6), Vector3(0, 0.015, 0), B.carpet(Color(col.r * 0.22, col.g * 0.08, col.b * 0.15 + 0.06), col.darkened(0.15)))
+=======
+	var g := _shell(root, s["pos"], s["yaw"], w, d, h, B.mat(s["wall"], 0.0, 0.2, 0.6), ih)
+	var interior := Node3D.new()
+	g.add_child(interior)
+	B.box(interior, Vector3(w - 0.6, 0.03, d - 0.6), Vector3(0, 0.015, 0), B.carpet(Color(col.r * 0.25, col.g * 0.1, col.b * 0.2 + 0.05), col.darkened(0.3)))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var neon := B.mat(col, 3.0)
 	var fz := d / 2 + 0.33
 	for x in [-w / 2, w / 2]:
@@ -261,7 +339,12 @@ static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 	var b2 := []
 	for i in 24:
 		var t := float(i) / 24.0
+<<<<<<< HEAD
 		(b1 if i % 2 == 0 else b2).append(Transform3D(Basis(), Vector3(-3.0 + 6.0 * t, 3.62, d / 2 + 2.6)))
+=======
+		var p := Vector3(-3.0 + 6.0 * t, 3.62, d / 2 + 2.6) if t < 1.0 else Vector3.ZERO
+		(b1 if i % 2 == 0 else b2).append(Transform3D(Basis(), p))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	for i in 10:
 		var z := d / 2 + 0.1 + i * 0.25
 		(b1 if i % 2 == 0 else b2).append(Transform3D(Basis(), Vector3(-3.0, 3.62, z)))
@@ -293,7 +376,11 @@ static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 	# Barra con bebidas (fondo izquierda) y barman
 	var bar_x := -w / 4.0
 	var bar_z := -d / 2 + 2.4
+<<<<<<< HEAD
 	B.box(interior, Vector3(6.0, 1.1, 0.9), Vector3(bar_x, 0.55, bar_z), B.tex("madera", Color(0.45, 0.25, 0.2), 1.0, 0.5), true)
+=======
+	B.box(interior, Vector3(6.0, 1.1, 0.9), Vector3(bar_x, 0.55, bar_z), B.mat(Color(0.15, 0.07, 0.1), 0.0, 0.3, 0.4), true)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	B.box(interior, Vector3(6.1, 0.06, 1.0), Vector3(bar_x, 1.12, bar_z), B.mat(col, 1.5))
 	var bottles := []
 	for i in 22:
@@ -306,22 +393,40 @@ static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 	bcm.height = 0.3
 	bcm.radial_segments = 6
 	B.multi(interior, bcm, B.mat(Color(0.3, 0.8, 0.5), 1.2, 0.3, 0.1), bottles)
+<<<<<<< HEAD
 	_person(interior, "barman", Vector3(bar_x, 0, bar_z - 0.9), 0.0, {"role": "barman"})
 	Shop.place(interior, Shop.DRINKS, Vector3(bar_x - 1.4, 1.15, bar_z + 0.15), Vector3(0.7, 0, 0))
 	# Caja (fondo derecha): se fuerza con X/F o se atraca apuntando con un arma al cajero
 	var cx := w / 4.0 + 1.0
 	var cz := -d / 2 + 2.2
 	B.box(interior, Vector3(3.0, 1.1, 0.8), Vector3(cx, 0.55, cz), B.tex("metal", Color(0.4, 0.4, 0.45), 1.0, 0.4, 0.6), true)
+=======
+	var bt := B.human(Color(0.1, 0.1, 0.1), Color(0.05, 0.05, 0.05), Color(0.2, 0.1, 0.05))
+	bt.position = Vector3(bar_x, 0, bar_z - 0.9)
+	interior.add_child(bt)
+	Shop.place(interior, Shop.DRINKS, Vector3(bar_x - 1.4, 1.15, bar_z + 0.15), Vector3(0.7, 0, 0))
+	# Caja (fondo derecha): se puede atracar con F
+	var cx := w / 4.0 + 1.0
+	var cz := -d / 2 + 2.2
+	B.box(interior, Vector3(3.0, 1.1, 0.8), Vector3(cx, 0.55, cz), B.mat(Color(0.2, 0.2, 0.22), 0.0, 0.7, 0.3), true)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var bars := []
 	for i in 12:
 		bars.append(Transform3D(Basis(), Vector3(cx - 1.4 + i * 0.25, 1.75, cz + 0.35)))
 	B.multi(interior, B.box_mesh(Vector3(0.03, 1.3, 0.03)), B.mat(Color(0.8, 0.7, 0.3), 0.3, 0.9, 0.2), bars)
 	B.label(interior, "CAJA", Vector3(cx, 2.55, cz + 0.36), 64, Color(1, 0.9, 0.4), 0.005, 8)
+<<<<<<< HEAD
 	var cashier := _person(interior, "cajero", Vector3(cx, 0, cz - 0.8), 0.0, {"role": "cajero", "loot": 150})
 	info["cashiers"].append({"node": interior, "local": Vector3(cx, 0, cz + 1.0), "cd": 0.0})
 	# Caja fuerte a la izquierda de la caja (la construye heists.gd)
 	info["heists"].append({"name": "el " + s["name"], "kind": "casino", "tellers": [cashier], "zone": interior, "half": Vector3(w / 2, 3, d / 2), "cd": 0.0, "money": [600, 1500], "stars": 2,
 		"safe_parent": interior, "safe_pos": Vector3(cx - 2.2, 0, cz - 0.1)})
+=======
+	var cashier := B.human(Color(0.2, 0.3, 0.5), Color(0.1, 0.1, 0.15), Color(0.6, 0.5, 0.3))
+	cashier.position = Vector3(cx, 0, cz - 0.8)
+	interior.add_child(cashier)
+	info["cashiers"].append({"node": interior, "local": Vector3(cx, 0, cz + 1.0), "cd": 0.0})
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	# Juegos
 	for gm in s["games"]:
 		var node: Node3D
@@ -340,6 +445,7 @@ static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 		sl.position = Vector3(x, 0, -d / 2 + 5.5 + row * 1.9)
 		sl.rotation.y = PI / 2 if left else -PI / 2
 		interior.add_child(sl)
+<<<<<<< HEAD
 		# Clientela jugando en una de cada dos máquinas (las otras quedan libres para ti)
 		if i % 2 == 1:
 			var dirx := 1.0 if left else -1.0
@@ -352,6 +458,13 @@ static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 		if randf() < 0.6:
 			_person(interior, s["crowd"].pick_random(), tp + Vector3(half + 0.4, 0, 0.2), -PI / 2, {"role": "cliente", "loot": randi_range(30, 300)})
 	# Portero, cordón y bloqueo por dinero mínimo
+=======
+	# Portero, cordón y bloqueo por dinero mínimo
+	var bouncer := B.human(Color(0.05, 0.05, 0.05), Color(0.03, 0.03, 0.03), Color(0.05, 0.05, 0.05), Color(0.55, 0.38, 0.25))
+	bouncer.position = Vector3(2.7, 0, d / 2 + 2.0)
+	bouncer.scale = Vector3(1.15, 1.08, 1.15)
+	g.add_child(bouncer)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var rope_node := Node3D.new()
 	rope_node.position = Vector3(0, 0, d / 2 + 2.3)
 	g.add_child(rope_node)
@@ -364,6 +477,7 @@ static func _casino(root: Node3D, s: Dictionary, info: Dictionary) -> void:
 	rope.visible = false
 	if s["min"] > 0:
 		B.label(g, "ENTRADA MÍNIMA $%d" % s["min"], Vector3(0, 3.2, d / 2 + 2.62), 64, Color(1, 0.9, 0.5), 0.006, 10)
+<<<<<<< HEAD
 	var door := {"g": g, "d": d, "min": s["min"], "name": s["name"], "shape": block, "rope": rope, "warned": false}
 	info["doors"].append(door)
 	var bouncer := _person(g, "portero", Vector3(2.7, 0, d / 2 + 2.0), 0.0, {"role": "portero", "door": door, "weapon": "pistola", "loot": 80})
@@ -392,6 +506,10 @@ static func _limits_text(s: Dictionary) -> String:
 			"poker": lines.append("Póker: ciega de $%d · sin límite" % gm[2])
 	lines.append("Bono diario: atril dorado a la derecha")
 	return "\n".join(lines)
+=======
+	info["doors"].append({"g": g, "d": d, "min": s["min"], "name": s["name"], "shape": block, "rope": rope, "warned": false})
+	B.cull(interior, 30.0)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 static func _style(g: Node3D, s: Dictionary, info: Dictionary, sign_lbl: Label3D) -> void:
@@ -402,12 +520,21 @@ static func _style(g: Node3D, s: Dictionary, info: Dictionary, sign_lbl: Label3D
 	match s["style"]:
 		"rust":
 			for i in 7:
+<<<<<<< HEAD
 				B.box(g, Vector3(0.25, h - 0.5, 0.1), Vector3(-w / 2 + 1.0 + i * 0.5, (h - 0.5) / 2, d / 2 + 0.36), B.tex("metal", Color(0.6, 0.35, 0.18), 1.0, 0.7, 0.6))
 			B.cyl(g, 1.8, 1.8, 3.0, Vector3(3, h + 1.8, -2), B.tex("metal", Color(0.55, 0.38, 0.25), 0.8, 0.8, 0.4), 14)
 			for k in 4:
 				B.box(g, Vector3(0.15, 1.5, 0.15), Vector3(3 + cos(k * PI / 2) * 1.5, h + 0.6, -2 + sin(k * PI / 2) * 1.5), B.mat(Color(0.3, 0.3, 0.3)))
 			for i in 3:
 				B.cyl(g, 0.4, 0.4, 0.9, Vector3(w / 2 + 1.0, 0.45, d / 2 - 1.0 - i * 0.9), B.tex("metal", Color(0.4, 0.5, 0.6), 1.0, 0.6, 0.6), 10)
+=======
+				B.box(g, Vector3(0.25, h - 0.5, 0.1), Vector3(-w / 2 + 1.0 + i * 0.5, (h - 0.5) / 2, d / 2 + 0.36), B.mat(Color(0.45, 0.25, 0.12), 0.0, 0.6, 0.7))
+			B.cyl(g, 1.8, 1.8, 3.0, Vector3(3, h + 1.8, -2), B.mat(Color(0.4, 0.28, 0.18), 0.0, 0.4, 0.8), 14)
+			for k in 4:
+				B.box(g, Vector3(0.15, 1.5, 0.15), Vector3(3 + cos(k * PI / 2) * 1.5, h + 0.6, -2 + sin(k * PI / 2) * 1.5), B.mat(Color(0.3, 0.3, 0.3)))
+			for i in 3:
+				B.cyl(g, 0.4, 0.4, 0.9, Vector3(w / 2 + 1.0, 0.45, d / 2 - 1.0 - i * 0.9), B.mat(Color(0.3, 0.4, 0.5), 0.0, 0.6, 0.6), 10)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			info["anim"].append(func(t: float) -> void:
 				sign_lbl.modulate.a = 0.25 if fmod(t * 7.3, 5.0) < 0.35 else 1.0
 			)
@@ -444,7 +571,11 @@ static func _style(g: Node3D, s: Dictionary, info: Dictionary, sign_lbl: Label3D
 				B.box(g, Vector3(tw + 0.1, 0.12, 0.12), Vector3(0, h + 1.5 + k * 1.5, (d - 4.0 - k * 4.0) / 2), B.mat(col, 3.0))
 			B.box(g, Vector3(4.0, 0.03, 8.0), Vector3(0, 0.03, d / 2 + 4.0), B.mat(Color(0.6, 0.05, 0.12)))
 		"palace":
+<<<<<<< HEAD
 			var white := B.tex("pared", Color(1, 1, 1), 0.4, 0.5)
+=======
+			var white := B.mat(Color(0.96, 0.96, 0.96), 0.0, 0.1, 0.5)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			var gold := B.mat(Color(0.9, 0.72, 0.3), 0.5, 0.85, 0.25)
 			B.box(g, Vector3(w - 2.0, 0.5, 6.0), Vector3(0, 0.25, d / 2 + 3.0), white)
 			for i in 8:
@@ -477,6 +608,7 @@ static func _style(g: Node3D, s: Dictionary, info: Dictionary, sign_lbl: Label3D
 				var c := B.cyl(piv, 2.2, 0.25, 60.0, Vector3(0, 30.0, 0), bm, 12)
 				c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				beams.append(piv)
+<<<<<<< HEAD
 			# Lámparas de araña colgando del techo (antes quedaban a la altura de los ojos y se veían
 			# como un punto negro en medio de la pantalla al pasar por debajo)
 			for k in 2:
@@ -488,6 +620,16 @@ static func _style(g: Node3D, s: Dictionary, info: Dictionary, sign_lbl: Label3D
 				for j in 8:
 					var a := TAU * j / 8.0
 					B.sphere(ch, 0.12, Vector3(cos(a) * 0.9, -0.3, sin(a) * 0.9), B.mat(Color(1, 1, 0.9), 5.0))
+=======
+			for k in 2:
+				var ch := Node3D.new()
+				ch.position = Vector3(-8 + k * 16, 6.2, -2)
+				g.add_child(ch)
+				B.sphere(ch, 0.6, Vector3.ZERO, B.mat(Color(1, 0.95, 0.75), 4.0))
+				for j in 8:
+					var a := TAU * j / 8.0
+					B.sphere(ch, 0.15, Vector3(cos(a) * 1.0, -0.4, sin(a) * 1.0), B.mat(Color(1, 1, 0.9), 5.0))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			info["anim"].append(func(t: float) -> void:
 				for k in beams.size():
 					beams[k].rotation = Vector3(sin(t * 0.4 + k) * 0.5, 0, cos(t * 0.3 + k * 1.7) * 0.5)
@@ -495,8 +637,13 @@ static func _style(g: Node3D, s: Dictionary, info: Dictionary, sign_lbl: Label3D
 
 
 ## Edificio pequeño con puerta hacia la calle (-X).
+<<<<<<< HEAD
 static func _small(root: Node3D, pos: Vector3, name: String, wall: Color, col: Color, inner: Color, yaw := -PI / 2, back_door := false) -> Node3D:
 	var g := _shell(root, pos, yaw, 12.0, 12.0, 6.0, B.tex("pared", wall.lightened(0.2), 0.4, 0.75), 5.8, back_door)
+=======
+static func _small(root: Node3D, pos: Vector3, name: String, wall: Color, col: Color, inner: Color) -> Node3D:
+	var g := _shell(root, pos, -PI / 2, 12.0, 12.0, 6.0, B.mat(wall), 5.8)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	B.label(g, name, Vector3(0, 4.7, 6.45), 160, Color(col.r * 2, col.g * 2, col.b * 2), 0.008, 20)
 	B.box(g, Vector3(12.2, 0.15, 0.15), Vector3(0, 6.0, 6.35), B.mat(col, 3.0))
 	var l := OmniLight3D.new()
@@ -512,23 +659,42 @@ static func _diner(root: Node3D, info: Dictionary) -> void:
 	var g := _small(root, Vector3(24, 0, -12), "STARLIGHT DINER", Color(0.85, 0.82, 0.75), Color(1, 0.3, 0.35), Color(1, 0.85, 0.7))
 	B.box(g, Vector3(11.4, 0.03, 11.4), Vector3(0, 0.015, 0), B.checker(Color(0.92, 0.92, 0.92), Color(0.1, 0.1, 0.1), 1.0))
 	var red := B.mat(Color(0.75, 0.05, 0.1), 0.0, 0.2, 0.5)
+<<<<<<< HEAD
 	# Dos mesas (la tercera tapaba el paso al fregadero)
 	for i in 2:
+=======
+	for i in 3:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		var bx := -3.5 + i * 3.2
 		B.box(g, Vector3(1.4, 0.08, 1.1), Vector3(bx, 0.8, -3.0), B.mat(Color(0.85, 0.85, 0.9), 0.0, 0.9, 0.2))
 		for sz in [-1.0, 1.0]:
 			B.box(g, Vector3(1.5, 0.5, 0.55), Vector3(bx, 0.25, -3.0 + sz * 0.9), red, true)
 			B.box(g, Vector3(1.5, 0.9, 0.15), Vector3(bx, 0.75, -3.0 + sz * 1.2), red)
+<<<<<<< HEAD
 		_person(g, ["turista", "ejecutivo", "vagabundo"][i], Vector3(bx, 0, -3.9), 0.0, {"role": "cliente", "seated": true})
+=======
+		var guest := B.human(Color(0.2 + i * 0.25, 0.3, 0.7 - i * 0.2), Color(0.15, 0.15, 0.25), Color(0.25, 0.15, 0.05))
+		guest.position = Vector3(bx, 0, -3.9)
+		B.seat(guest)
+		g.add_child(guest)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		var bur := Shop.model("batido")
 		bur.position = Vector3(bx + 0.3, 0.84, -3.0)
 		g.add_child(bur)
 	B.box(g, Vector3(6.0, 1.1, 0.8), Vector3(-1.0, 0.55, 2.0), red, true)
 	B.box(g, Vector3(6.1, 0.06, 0.9), Vector3(-1.0, 1.12, 2.0), B.mat(Color(0.85, 0.85, 0.9), 0.0, 0.9, 0.2))
+<<<<<<< HEAD
 	_person(g, "cocinero", Vector3(-1.0, 0, 3.0), PI, {"role": "cocinero"})
 	_person(g, "camarera", Vector3(1.5, 0, -1.0), -PI / 2, {"role": "camarera"})
 	Shop.place(g, Shop.FOOD + ["cafe", "batido", "cerveza"], Vector3(-3.6, 1.15, 2.0), Vector3(0.85, 0, 0))
 	B.label(g, "COMIDA · recupera vida", Vector3(-2.5, 2.3, 2.0), 56, Color(1, 0.9, 0.6), 0.005, 8).billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+=======
+	var cook := B.human(Color(0.95, 0.95, 0.95), Color(0.2, 0.2, 0.25), Color(0.9, 0.9, 0.9))
+	cook.position = Vector3(-1.0, 0, 3.0)
+	cook.rotation.y = PI
+	g.add_child(cook)
+	Shop.place(g, ["cafe", "batido", "cerveza"], Vector3(-2.4, 1.15, 2.0), Vector3(0.9, 0, 0))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var sink := DishStation.new()
 	sink.position = Vector3(3.6, 0, -5.0)
 	g.add_child(sink)
@@ -538,7 +704,11 @@ static func _diner(root: Node3D, info: Dictionary) -> void:
 
 static func _lounge(root: Node3D, info: Dictionary) -> void:
 	var g := _small(root, Vector3(24, 0, -30), "VELVET LOUNGE", Color(0.16, 0.08, 0.28), Color(0.75, 0.4, 1), Color(0.75, 0.4, 1))
+<<<<<<< HEAD
 	B.box(g, Vector3(11.4, 0.03, 11.4), Vector3(0, 0.015, 0), B.carpet(Color(0.08, 0.03, 0.14), Color(0.45, 0.2, 0.7)))
+=======
+	B.box(g, Vector3(11.4, 0.03, 11.4), Vector3(0, 0.015, 0), B.mat(Color(0.07, 0.03, 0.12)))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var tiles := []
 	for i in 16:
 		var m := B.mat(Color(1, 0.2, 0.8), 2.0).duplicate()
@@ -555,6 +725,7 @@ static func _lounge(root: Node3D, info: Dictionary) -> void:
 	)
 	B.box(g, Vector3(0.9, 1.1, 7.0), Vector3(4.6, 0.55, 0), B.mat(Color(0.1, 0.05, 0.15)), true)
 	B.box(g, Vector3(1.0, 0.06, 7.1), Vector3(4.6, 1.12, 0), B.mat(Color(0.75, 0.4, 1), 2.5))
+<<<<<<< HEAD
 	_person(g, "barman", Vector3(5.4, 0, 0), -PI / 2, {"role": "barman"})
 	Shop.place(g, Shop.DRINKS, Vector3(4.6, 1.15, -1.6), Vector3(0, 0, 0.8))
 	for sz in [-4.0, 4.0]:
@@ -571,6 +742,28 @@ static func _lounge(root: Node3D, info: Dictionary) -> void:
 			if dn == null or not is_instance_valid(dn) or dn.get_meta("dead", false) or dn.get_meta("held", false):
 				continue
 			var k: float = d["phase"]
+=======
+	var bt := B.human(Color(0.1, 0.1, 0.1), Color(0.05, 0.05, 0.05), Color(0.3, 0.1, 0.1))
+	bt.position = Vector3(5.4, 0, 0)
+	bt.rotation.y = -PI / 2
+	g.add_child(bt)
+	Shop.place(g, Shop.DRINKS, Vector3(4.6, 1.15, -1.6), Vector3(0, 0, 0.8))
+	for sz in [-4.0, 4.0]:
+		B.box(g, Vector3(2.5, 0.5, 1.0), Vector3(-3.5, 0.25, sz), B.mat(Color(0.4, 0.15, 0.6)), true)
+		var guest := B.human(Color(0.7, 0.2, 0.5), Color(0.2, 0.1, 0.3), Color(0.1, 0.05, 0.02))
+		guest.position = Vector3(-3.5, 0, sz)
+		B.seat(guest)
+		g.add_child(guest)
+	var dancers := []
+	for k in 3:
+		var dn := B.human(Color.from_hsv(k * 0.3, 0.7, 0.8), Color(0.1, 0.1, 0.15), Color(0.2, 0.1, 0.05))
+		dn.position = Vector3(-1.5 + k * 1.4, 0, -1.0 + (k % 2) * 1.5)
+		g.add_child(dn)
+		dancers.append(dn)
+	info["anim"].append(func(t: float) -> void:
+		for k in dancers.size():
+			var dn: Node3D = dancers[k]
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			dn.position.y = absf(sin(t * 4.0 + k)) * 0.15
 			dn.rotation.y = sin(t * 1.5 + k) * 1.2
 			B.walk(dn, t * 4.0 + k, 1.4)
@@ -578,6 +771,7 @@ static func _lounge(root: Node3D, info: Dictionary) -> void:
 	B.cull(g, 35.0)
 
 
+<<<<<<< HEAD
 ## Callejón entre el diner y el lounge. El camello (npcs.gd, se puede matar) se pone en
 ## info["dealer_spot"]. Mostrador largo y cartel con lo que hace cada droga.
 static func _alley(root: Node3D, info: Dictionary) -> void:
@@ -593,12 +787,30 @@ static func _alley(root: Node3D, info: Dictionary) -> void:
 	g.add_child(spot)
 	info["dealer_spot"] = spot
 	Shop.place(g, Shop.DRUGS, Vector3(2.45, 1.02, -1.1), Vector3(0, 0, 0.55), "camello")
+=======
+## Callejón entre el diner y el lounge: el camello vende sustancias.
+static func _alley(root: Node3D) -> void:
+	var g := Node3D.new()
+	g.position = Vector3(26, 0, -21)
+	root.add_child(g)
+	B.box(g, Vector3(1.0, 6, 6.0), Vector3(5.5, 3, 0), B.mat(Color(0.12, 0.12, 0.15)), true)
+	B.box(g, Vector3(1.6, 1.0, 1.4), Vector3(2.5, 0.5, 0), B.mat(Color(0.25, 0.25, 0.28)), true)
+	for p in [Vector3(1.0, 0.45, -2.2), Vector3(4.0, 0.45, 2.0), Vector3(3.6, 0.45, -2.3)]:
+		B.cyl(g, 0.3, 0.27, 0.9, p, B.mat(Color(0.25, 0.3, 0.28), 0.0, 0.6, 0.6), 10)
+	var dealer := B.human(Color(0.15, 0.15, 0.15), Color(0.1, 0.1, 0.12), Color(0.05, 0.05, 0.05), Color(0.7, 0.5, 0.35))
+	dealer.position = Vector3(3.6, 0, 0)
+	dealer.rotation.y = -PI / 2
+	g.add_child(dealer)
+	B.box(g, Vector3(0.36, 0.2, 0.36), Vector3(3.6, 1.6, 0), B.mat(Color(0.1, 0.1, 0.1)))
+	Shop.place(g, Shop.DRUGS, Vector3(2.5, 1.02, -0.56), Vector3(0, 0, 0.28))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var l := OmniLight3D.new()
 	l.light_color = Color(1, 0.6, 0.25)
 	l.light_energy = 1.0
 	l.omni_range = 7.0
 	l.position = Vector3(3, 3.5, 0)
 	g.add_child(l)
+<<<<<<< HEAD
 	_board(g, Vector3(4.9, 2.1, -1.8), -PI / 2, "¿QUÉ HACE CADA UNA?", _drug_text(), Color(0.6, 1, 0.5), Vector2(1.9, 1.7))
 	B.cull(g, 40.0)
 
@@ -967,6 +1179,19 @@ static func _station(root: Node3D, info: Dictionary) -> void:
 	B.box(g, Vector3(11.4, 0.03, 11.4), Vector3(0, 0.015, 0), B.tex("suelo_baldosas", Color(0.7, 0.7, 0.75), 0.6, 0.6))
 	B.box(g, Vector3(4.0, 1.1, 0.8), Vector3(0, 0.55, -3.0), B.mat(Color(0.2, 0.25, 0.4)), true)
 	_person(g, "policia", Vector3(0, 0, -3.8), 0.0, {"role": "guardia", "guard": true, "weapon": "pistola", "loot": 50})
+=======
+	B.label(g, "psst...", Vector3(3.6, 2.2, 0), 64, Color(0.8, 0.8, 0.8), 0.005, 8).billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	B.cull(g, 40.0)
+
+
+static func _station(root: Node3D, info: Dictionary) -> void:
+	var g := _small(root, Vector3(26, 0, 44), "POLICÍA", Color(0.85, 0.88, 0.95), Color(0.2, 0.45, 1), Color(0.8, 0.85, 1))
+	B.box(g, Vector3(11.4, 0.03, 11.4), Vector3(0, 0.015, 0), B.mat(Color(0.5, 0.5, 0.55)))
+	B.box(g, Vector3(4.0, 1.1, 0.8), Vector3(0, 0.55, -3.0), B.mat(Color(0.2, 0.25, 0.4)), true)
+	var cop := B.human(Color(0.1, 0.2, 0.5), Color(0.08, 0.1, 0.25), Color(0.05, 0.05, 0.08))
+	cop.position = Vector3(0, 0, -3.8)
+	g.add_child(cop)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var car := B.car(Color(0.95, 0.95, 0.95))
 	car.position = Vector3(18, 0, 37)
 	root.add_child(car)
@@ -981,6 +1206,7 @@ static func _station(root: Node3D, info: Dictionary) -> void:
 	B.cull(g, 35.0)
 
 
+<<<<<<< HEAD
 ## Callejón trasero: franja estrecha entre los edificios y la valla, con escondites (contenedores,
 ## cajas, furgonetas, muretes) que tapan la vista a la policía.
 static func _backlots(root: Node3D) -> void:
@@ -1064,3 +1290,19 @@ static func _console(root: Node3D, info: Dictionary) -> void:
 	Btn3D.make(hg, Vector3(0.3, 0.06, 0.25), Vector3(-0.52, 1.04, 0), "−5 cm", Color(0.4, 0.2, 0.2), func() -> void: Game.set_height(Game.height - 0.05), "Bajar tu altura 5 cm")
 	Btn3D.make(hg, Vector3(0.4, 0.06, 0.25), Vector3(0, 1.04, 0), "MEDIRME", Color(0.1, 0.45, 0.45), func() -> void: Game.measure_height(), "Ponte recto y pulsa: las gafas miden tu altura")
 	Btn3D.make(hg, Vector3(0.3, 0.06, 0.25), Vector3(0.52, 1.04, 0), "+5 cm", Color(0.2, 0.4, 0.2), func() -> void: Game.set_height(Game.height + 0.05), "Subir tu altura 5 cm")
+=======
+## Consola junto al inicio (útil en VR, donde no se ve el menú 2D).
+static func _console(root: Node3D) -> void:
+	var g := Node3D.new()
+	g.position = Vector3(-15.2, 0, 42.5)
+	g.rotation.y = PI / 2
+	root.add_child(g)
+	B.box(g, Vector3(1.9, 1.0, 0.6), Vector3(0, 0.5, 0), B.mat(Color(0.12, 0.12, 0.22)), true)
+	B.label(g, "PARTIDA", Vector3(0, 1.45, 0), 64, Color(1, 0.85, 0.4), 0.005, 8)
+	Btn3D.make(g, Vector3(0.5, 0.06, 0.25), Vector3(-0.6, 1.04, 0), "GUARDAR", Color(0.1, 0.45, 0.15), func() -> void: Game.save_game())
+	Btn3D.make(g, Vector3(0.5, 0.06, 0.25), Vector3(0.0, 1.04, 0), "CARGAR", Color(0.15, 0.3, 0.7), func() -> void: Game.load_game())
+	Btn3D.make(g, Vector3(0.5, 0.06, 0.25), Vector3(0.6, 1.04, 0), "SONIDO", Color(0.5, 0.35, 0.1), func() -> void:
+		var m := not AudioServer.is_bus_mute(0)
+		Sfx.set_muted(m)
+		Game.say("Sonido desactivado" if m else "Sonido activado"))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2

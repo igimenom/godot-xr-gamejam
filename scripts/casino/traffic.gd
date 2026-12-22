@@ -3,26 +3,38 @@ extends Node3D
 ## Tráfico en un circuito cerrado: los coches entran al Strip desde una curva (calle lateral),
 ## bajan por el carril derecho, dan la vuelta en la rotonda de la fuente (sin llegar al Palacio),
 ## suben y salen por la otra curva. Frenan ante el jugador y ante el coche de delante.
+<<<<<<< HEAD
 ## Los coches son sólidos (no se pueden atravesar) y si te atropellan te desmayas.
 ## Tienen vida: a tiros o con explosivos arden y EXPLOTAN; el resto los esquiva hasta que retiran
 ## la chatarra (40 s) y llega un coche nuevo.
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 const LANE_W := 7.0
 const RING_C := Vector3(0, 0, -34)
 const RING_R := 7.5
+<<<<<<< HEAD
 const CAR_HP := 120.0
 const WRECK_TIME := 40.0
 const COLORS := [Color(0.9, 0.1, 0.1), Color(1, 0.8, 0.0), Color(0.1, 0.5, 1), Color(0.1, 0.8, 0.4), Color(1, 0.3, 0.8), Color(0.95, 0.95, 0.95), Color(0.15, 0.15, 0.15), Color(1, 0.85, 0.2), Color(0.5, 0.2, 0.7)]
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 var curve := Curve3D.new()
 var length := 0.0
 var cars := []
+<<<<<<< HEAD
 var faints := 0
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var _hit_cd := 0.0
 
 
 func _ready() -> void:
+<<<<<<< HEAD
 	Game.traffic = self
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var pts := _points()
 	for p in pts:
 		curve.add_point(p)
@@ -33,11 +45,17 @@ func _ready() -> void:
 	path.curve = curve
 	add_child(path)
 	_road(pts)
+<<<<<<< HEAD
 	for i in COLORS.size():
+=======
+	var cols := [Color(0.9, 0.1, 0.1), Color(1, 0.8, 0.0), Color(0.1, 0.5, 1), Color(0.1, 0.8, 0.4), Color(1, 0.3, 0.8), Color(0.95, 0.95, 0.95), Color(0.15, 0.15, 0.15), Color(1, 0.85, 0.2), Color(0.5, 0.2, 0.7)]
+	for i in cols.size():
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		var f := PathFollow3D.new()
 		f.rotation_mode = PathFollow3D.ROTATION_ORIENTED
 		f.loop = true
 		path.add_child(f)
+<<<<<<< HEAD
 		f.progress = length * i / COLORS.size()
 		var car := {"f": f, "speed": 8.0, "cruise": randf_range(10.0, 13.0), "honk": 0.0, "hp": CAR_HP, "wreck": false, "wreck_t": 0.0, "burn": 0.0, "i": i}
 		_build(car)
@@ -72,6 +90,19 @@ func _build(car: Dictionary) -> void:
 	f.add_child(body)
 	body.set_meta("car", car)
 	car["body"] = body
+=======
+		f.progress = length * i / cols.size()
+		var model := B.car(cols[i], i == 1 or i == 7)
+		f.add_child(model)
+		var snd := AudioStreamPlayer3D.new()
+		snd.stream = Sfx.loop("engine")
+		snd.unit_size = 4.0
+		snd.max_distance = 40.0
+		snd.volume_db = -8.0
+		snd.autoplay = true
+		f.add_child(snd)
+		cars.append({"f": f, "speed": 8.0, "cruise": randf_range(10.0, 13.0), "honk": 0.0, "snd": snd})
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func _line(pts: PackedVector3Array, a: Vector3, b: Vector3) -> void:
@@ -140,12 +171,17 @@ func _road(pts: PackedVector3Array) -> void:
 			st.add_vertex(v)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
+<<<<<<< HEAD
 	var m := B.tex("suelo_baldosas", Color(0.22, 0.22, 0.27), 0.15, 0.85)
 	mi.material_override = m.duplicate()
+=======
+	mi.material_override = B.mat(Color(0.16, 0.16, 0.2), 0.0, 0.1, 0.8)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	mi.material_override.cull_mode = BaseMaterial3D.CULL_DISABLED
 	add_child(mi)
 
 
+<<<<<<< HEAD
 # ---------------------------------------------------------------- daños
 
 func damage_car(car: Dictionary, amount: float, wtype: String) -> void:
@@ -223,11 +259,14 @@ func _run_over(car: Dictionary, push: Vector3) -> void:
 		Game.effects.faint("¡Te ha atropellado un coche! Te desmayas...", "Te despiertas en la acera, dolorido. Hospital: -$25")
 
 
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func _physics_process(dt: float) -> void:
 	_hit_cd -= dt
 	var player = Game.player
 	for c in cars:
 		var f: PathFollow3D = c["f"]
+<<<<<<< HEAD
 		if c["wreck"]:
 			c["wreck_t"] -= dt
 			if c["wreck_t"] <= 0.0:
@@ -238,6 +277,8 @@ func _physics_process(dt: float) -> void:
 			if c["burn"] <= 0.0:
 				_explode_car(c)
 				continue
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		var target: float = c["cruise"]
 		var p0 := curve.sample_baked(f.progress)
 		var t0 := (curve.sample_baked(fmod(f.progress + 1.0, length)) - p0).normalized()
@@ -249,9 +290,13 @@ func _physics_process(dt: float) -> void:
 				continue
 			var gap := fposmod(o["f"].progress - f.progress, length)
 			if gap < 12.0:
+<<<<<<< HEAD
 				# Esquiva despacio la chatarra
 				var stop := 6.0 if not o["wreck"] else 3.0
 				target = minf(target, maxf(1.5 if o["wreck"] else 0.0, (gap - stop) * 1.5))
+=======
+				target = minf(target, maxf(0.0, (gap - 6.0) * 1.5))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		if player and not Game.in_menu:
 			var lp := f.to_local(player.global_position)
 			if lp.z < -1.5 and lp.z > -11.0 and absf(lp.x) < 1.8 and lp.y < 1.5:
@@ -260,8 +305,18 @@ func _physics_process(dt: float) -> void:
 				if c["honk"] <= 0.0:
 					Sfx.play("horn", randf_range(0.9, 1.1))
 					c["honk"] = 2.5
+<<<<<<< HEAD
 			if absf(lp.x) < 1.25 and absf(lp.z) < 2.4 and lp.y < 1.4 and c["speed"] > 2.5 and _hit_cd <= 0.0:
 				_run_over(c, f.global_basis.x * (1.0 if lp.x >= 0.0 else -1.0) * 3.0)
+=======
+			if absf(lp.x) < 1.15 and absf(lp.z) < 2.3 and lp.y < 1.4 and c["speed"] > 2.5 and _hit_cd <= 0.0:
+				_hit_cd = 2.0
+				var push := f.global_basis.x * (1.0 if lp.x >= 0.0 else -1.0) * 3.0
+				player.teleport(player.global_position + push, player.yaw)
+				Game.add_money(-25)
+				Sfx.play("hit")
+				Game.say("¡Te atropella un coche! Hospital: -$25")
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		var acc := 14.0 if target < c["speed"] else 4.0
 		c["speed"] = move_toward(c["speed"], target, acc * dt)
 		f.progress += c["speed"] * dt

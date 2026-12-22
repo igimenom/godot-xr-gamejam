@@ -65,6 +65,7 @@ static func windows(tint: Color) -> StandardMaterial3D:
 	return m
 
 
+<<<<<<< HEAD
 ## Moqueta de casino: rejilla de rombos, medallones y motas, con mipmaps y filtro anisótropo
 ## (la versión anterior de 32 px hacía muaré y anillos al verla de lejos).
 static func carpet(a: Color, b: Color) -> StandardMaterial3D:
@@ -123,6 +124,21 @@ static func tex(file: String, tint: Color, scale := 0.5, rough := 0.8, metal := 
 	m.roughness = rough
 	m.metallic = metal
 	_mats[key] = m
+=======
+## Textura de moqueta con rombos.
+static func carpet(a: Color, b: Color) -> StandardMaterial3D:
+	var img := Image.create(32, 32, false, Image.FORMAT_RGB8)
+	for x in 32:
+		for y in 32:
+			var d := absi(x - 16) + absi(y - 16)
+			img.set_pixel(x, y, b if (d % 16) < 2 else a)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true
+	m.uv1_scale = Vector3(0.6, 0.6, 0.6)
+	m.roughness = 0.95
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	return m
 
 
@@ -241,6 +257,7 @@ static func multi(parent: Node, mesh: Mesh, m: Material, xforms: Array) -> Multi
 
 
 ## Limita la distancia de dibujado de todo lo que cuelga de un nodo (rendimiento en Pico 4).
+<<<<<<< HEAD
 ## Con fundido suave al acercarte en vez de aparecer de golpe.
 static func cull(node: Node, dist: float) -> void:
 	for c in node.get_children():
@@ -249,11 +266,18 @@ static func cull(node: Node, dist: float) -> void:
 			gi.visibility_range_end = dist
 			gi.visibility_range_end_margin = 6.0
 			gi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+=======
+static func cull(node: Node, dist: float) -> void:
+	for c in node.get_children():
+		if c is GeometryInstance3D:
+			(c as GeometryInstance3D).visibility_range_end = dist
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		cull(c, dist)
 
 
 ## Persona low-poly con brazos y piernas articulados (frente = +Z).
 static func human(jacket: Color, pants: Color, hair: Color, skin := Color(0.93, 0.74, 0.58)) -> Node3D:
+<<<<<<< HEAD
 	return People.body({"top": jacket, "pants": pants, "hair": hair, "skin": skin})
 
 
@@ -264,6 +288,12 @@ static func human_old(jacket: Color, pants: Color, hair: Color, skin := Color(0.
 	var head := sphere(g, 0.15, Vector3(0, 1.6, 0), mat(skin))
 	var hair_mi := sphere(g, 0.162, Vector3(0, 1.63, -0.01), mat(hair), true)
 	g.set_meta("head", [head, hair_mi])
+=======
+	var g := Node3D.new()
+	box(g, Vector3(0.46, 0.6, 0.26), Vector3(0, 1.12, 0), mat(jacket))
+	sphere(g, 0.15, Vector3(0, 1.6, 0), mat(skin))
+	sphere(g, 0.162, Vector3(0, 1.63, -0.01), mat(hair), true)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	var arms := []
 	var legs := []
 	for s in [-1.0, 1.0]:

@@ -210,7 +210,11 @@ func _process(dt: float) -> void:
 				phase = "rinse"
 				bubbles.emitting = false
 				rinse_btn.show_btn(true)
+<<<<<<< HEAD
 				Game.say("¡Reluciente! Mete la mano en el grifo" if Game.player.xr else "¡Reluciente! Ahora pulsa ENJUAGAR")
+=======
+				Game.say("¡Reluciente! Ahora ENJUÁGALO" + (" (o mete la mano bajo el grifo)" if Game.player.xr else ""))
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	elif phase == "rinse" and Game.player.xr:
 		if sponge.global_position.distance_to(faucet_tip.global_position) < 0.18:
 			_rinse()

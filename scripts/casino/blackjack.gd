@@ -29,7 +29,10 @@ func _init(mn := 10, mx := 250) -> void:
 
 
 func _ready() -> void:
+<<<<<<< HEAD
 	add_to_group("juego")
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	Table.build(self, 3.2, 1.8, Color(0.04, 0.3, 0.15), "BLACKJACK", "Mín $%d · Máx $%d · Paga 3:2" % [min_bet, max_bet])
 	B.label(self, "EL CRUPIER SE PLANTA EN 17", Vector3(0, 0.895, -0.05), 40, Color(1, 0.9, 0.5, 0.6), 0.002, 0).rotation.x = -PI / 2
 	B.box(self, Vector3(0.25, 0.12, 0.3), Vector3(0.9, 0.95, -0.4), B.mat(Color(0.1, 0.1, 0.12)))

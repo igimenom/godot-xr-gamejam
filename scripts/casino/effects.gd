@@ -1,5 +1,6 @@
 class_name Effects
 extends Node
+<<<<<<< HEAD
 ## Efectos de bebidas y drogas sobre imagen, sonido y jugabilidad. SE ACUMULAN: cada dosis de la
 ## misma sustancia sube un nivel (máx. 3) y alarga el efecto. Mezclar demasiado = sobredosis.
 ##  Alcohol (acumulativo): andar torpe y con deriva, visión doble, sonido apagado; al 100% te desmayas.
@@ -10,13 +11,26 @@ extends Node
 ##  MDMA: colores que laten, mucho brillo, la gente baila a tu alrededor; luego resaca gris.
 ##  Setas: el mundo cambia de color y ondula, ves figuras flotando y un fantasma que te dice
 ##         a qué apostar (no tiene por qué acertar). Ver visions.gd.
+=======
+## Efectos coherentes de bebidas y drogas sobre imagen, sonido y jugabilidad.
+##  Alcohol (acumulativo): andar torpe y con deriva, visión doble, sonido apagado; al 100% te desmayas.
+##  Café: despeja algo el alcohol, un poco más rápido. Batido: subidón de azúcar leve.
+##  Marihuana: lento, mirada lenta, colores cálidos, eco suave, música más grave.
+##  Cocaína: muy rápido, salto mayor, contraste, visión de túnel con latido; luego bajón.
+##  Esteroides: fuerza (saltas más, robos más fáciles y jugosos).
+##  MDMA: colores saturados y pulsantes, mucho brillo, música acelerada; luego resaca gris.
+##  Setas: el mundo cambia de color, ondula y la niebla cambia de tono.
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 const DUR := {"marihuana": 90.0, "cocaina": 45.0, "bajon": 30.0, "esteroides": 120.0, "mdma": 80.0, "resaca": 25.0, "setas": 100.0, "cafe": 40.0, "azucar": 25.0}
 const NAMES := {"marihuana": "Marihuana", "cocaina": "Cocaína", "bajon": "Bajón", "esteroides": "Esteroides", "mdma": "MDMA", "resaca": "Resaca", "setas": "Setas", "cafe": "Café", "azucar": "Azúcar"}
 const ILLEGAL := ["marihuana", "cocaina", "esteroides", "mdma", "setas", "bajon", "resaca"]
+<<<<<<< HEAD
 const DRUGS := ["marihuana", "cocaina", "esteroides", "mdma", "setas"]
 const MAX_LVL := 3
 const OVERDOSE := 6.0
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 var env: Environment
 var player
@@ -24,16 +38,23 @@ var screen: ShaderMaterial
 var screen_rect: ColorRect
 var vision: ShaderMaterial
 var alcohol := 0.0
+<<<<<<< HEAD
 ## k -> {"t": segundos restantes, "lvl": nivel 1..3, "age": segundos desde la primera dosis}
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var fx := {}
 var _t := 0.0
 var _heart := 0.0
 var _blackout := -1.0
+<<<<<<< HEAD
 var _overdose := false
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var _base_fog := Color(0.16, 0.09, 0.28)
 
 
 func consume(id: String) -> void:
+<<<<<<< HEAD
 	var heal: int = Shop.ITEMS.get(id, {}).get("heal", 0)
 	if heal > 0:
 		var before: float = Game.health
@@ -41,6 +62,8 @@ func consume(id: String) -> void:
 		var what: String = "Le das un buen mordisco a la extremidad. Asqueroso" if id == "extremidad" else Shop.ITEMS[id]["name"]
 		Game.say("%s: recuperas %d de vida (♥ %d)" % [what, int(Game.health - before), int(Game.health)])
 		return
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	match id:
 		"cerveza":
 			alcohol += 0.18
@@ -50,7 +73,11 @@ func consume(id: String) -> void:
 			Game.say("Whisky solo. Te arde la garganta y el suelo se mueve.")
 		"coctel":
 			alcohol += 0.25
+<<<<<<< HEAD
 			Game.say("Cubata de la casa. Dulce... y traicionero.")
+=======
+			Game.say("Cóctel de la casa. Dulce... y traicionero.")
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		"cafe":
 			alcohol = maxf(0.0, alcohol - 0.15)
 			_add("cafe")
@@ -60,6 +87,7 @@ func consume(id: String) -> void:
 			Game.say("Batido de fresa. Subidón de azúcar.")
 		"marihuana":
 			_add("marihuana")
+<<<<<<< HEAD
 			Game.say(["Se te entrecierran los ojos... todo va más despacio.", "Otra calada. Tienes un hambre que te mueres.", "Estás tan fumado que el tiempo casi se para."][lvl("marihuana") - 1])
 		"cocaina":
 			fx.erase("bajon")
@@ -119,6 +147,38 @@ func i(k: String) -> float:
 ## Igual que i() pero sin pasar de 1 (para lo que no debe dispararse).
 func n(k: String) -> float:
 	return minf(i(k), 1.0)
+=======
+			Game.say("Todo va más despacio... y te entra un hambre...")
+		"cocaina":
+			fx.erase("bajon")
+			_add("cocaina")
+			Game.say("Cocaína: el corazón a mil, te sientes imparable.")
+		"esteroides":
+			_add("esteroides")
+			Game.say("Esteroides: te sientes fuerte como un toro.")
+		"mdma":
+			fx.erase("resaca")
+			_add("mdma")
+			Game.say("MDMA: la música te atraviesa y todo brilla.")
+		"setas":
+			_add("setas")
+			Game.say("Setas: los colores empiezan a respirar...")
+	alcohol = minf(alcohol, 1.05)
+	if alcohol >= 0.75 and alcohol < 1.0:
+		Game.say("Vas muy borracho. Una más y caes redondo.")
+
+
+func _add(k: String) -> void:
+	fx[k] = DUR[k]
+
+
+## Intensidad 0..1 de un efecto (sube en 3 s, baja los últimos 8 s).
+func i(k: String) -> float:
+	var left: float = fx.get(k, 0.0)
+	if left <= 0.0:
+		return 0.0
+	return clampf(minf((DUR[k] - left) / 3.0, left / 8.0), 0.0, 1.0)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func clear_illegal() -> void:
@@ -126,6 +186,7 @@ func clear_illegal() -> void:
 		fx.erase(k)
 
 
+<<<<<<< HEAD
 func speed_mult() -> float:
 	var m := (1.0 - 0.35 * minf(alcohol, 1.0)) * (1.0 - 0.15 * i("marihuana")) * (1.0 + 0.35 * i("cocaina")) \
 		* (1.0 - 0.3 * n("bajon")) * (1.0 + 0.12 * i("esteroides")) * (1.0 + 0.08 * i("mdma")) \
@@ -144,6 +205,24 @@ func strength() -> float:
 
 func drift() -> float:
 	return minf(alcohol, 1.0) * 1.2 + 0.4 * n("setas")
+=======
+func visibly_high() -> bool:
+	return i("marihuana") + i("cocaina") + i("mdma") + i("setas") > 0.4
+
+
+func speed_mult() -> float:
+	return (1.0 - 0.35 * minf(alcohol, 1.0)) * (1.0 - 0.22 * i("marihuana")) * (1.0 + 0.45 * i("cocaina")) \
+		* (1.0 - 0.3 * i("bajon")) * (1.0 + 0.15 * i("esteroides")) * (1.0 + 0.1 * i("mdma")) \
+		* (1.0 + 0.1 * i("cafe")) * (1.0 + 0.05 * i("azucar"))
+
+
+func jump_mult() -> float:
+	return 1.0 + 0.6 * i("esteroides") + 0.2 * i("cocaina")
+
+
+func drift() -> float:
+	return minf(alcohol, 1.0) * 1.2 + 0.4 * i("setas")
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func clumsy() -> float:
@@ -151,11 +230,19 @@ func clumsy() -> float:
 
 
 func look_mult() -> float:
+<<<<<<< HEAD
 	return clampf((1.0 - 0.25 * i("marihuana")) * (1.0 + 0.2 * i("cocaina")), 0.3, 1.8)
 
 
 func steal_bonus() -> float:
 	return 0.15 * i("esteroides") - 0.3 * minf(alcohol, 1.0) + 0.1 * n("cocaina")
+=======
+	return (1.0 - 0.4 * i("marihuana")) * (1.0 + 0.3 * i("cocaina"))
+
+
+func steal_bonus() -> float:
+	return 0.2 * i("esteroides") - 0.3 * minf(alcohol, 1.0) + 0.1 * i("cocaina")
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func status_text() -> String:
@@ -163,8 +250,12 @@ func status_text() -> String:
 	if alcohol > 0.03:
 		parts.append("Alcohol %d%%" % int(alcohol * 100))
 	for k in fx:
+<<<<<<< HEAD
 		var e: Dictionary = fx[k]
 		parts.append("%s%s %ds" % [NAMES[k], " x%d" % e["lvl"] if e["lvl"] > 1 else "", int(e["t"])])
+=======
+		parts.append("%s %ds" % [NAMES[k], int(fx[k])])
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	return " · ".join(parts)
 
 
@@ -174,10 +265,15 @@ func _process(dt: float) -> void:
 	_t += dt
 	alcohol = maxf(0.0, alcohol - dt * 0.006)
 	for k in fx.keys():
+<<<<<<< HEAD
 		var e: Dictionary = fx[k]
 		e["t"] -= dt
 		e["age"] += dt
 		if e["t"] <= 0.0:
+=======
+		fx[k] -= dt
+		if fx[k] <= 0.0:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 			fx.erase(k)
 			match k:
 				"cocaina":
@@ -189,6 +285,7 @@ func _process(dt: float) -> void:
 				_:
 					Game.say("Se pasa el efecto: " + NAMES[k])
 	_update_blackout(dt)
+<<<<<<< HEAD
 	_fake_wins(dt)
 	_apply(dt)
 
@@ -225,6 +322,11 @@ func _fake_wins(dt: float) -> void:
 	get_tree().create_timer(7.2).timeout.connect(func() -> void: Game.say("...un momento. Tu cartera sigue igual. Eran las setas."))
 
 
+=======
+	_apply(dt)
+
+
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 func _update_blackout(dt: float) -> void:
 	if _blackout < 0.0 and alcohol >= 1.0:
 		_blackout = 0.0
@@ -232,6 +334,7 @@ func _update_blackout(dt: float) -> void:
 	if _blackout < 0.0:
 		return
 	_blackout += dt
+<<<<<<< HEAD
 	if _blackout >= 2.0 and _blackout - dt < 2.0 and _faint_end != "":
 		Game.say(_faint_end)
 		_faint_end = ""
@@ -248,6 +351,14 @@ func _update_blackout(dt: float) -> void:
 			player.teleport(Vector3(-13.8, 0, 2), 0.0)
 			Game.say("Te despiertas tirado en la acera. Te faltan $%d de la cartera." % lost)
 		_overdose = false
+=======
+	if _blackout >= 2.0 and _blackout - dt < 2.0:
+		var lost := int(Game.money * randf_range(0.1, 0.3))
+		Game.add_money(-lost)
+		alcohol = 0.45
+		player.teleport(Vector3(-13.8, 0, 2), 0.0)
+		Game.say("Te despiertas tirado en la acera. Te faltan $%d de la cartera." % lost)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if _blackout > 4.0:
 		_blackout = -1.0
 
@@ -256,6 +367,7 @@ func _apply(dt: float) -> void:
 	var a := minf(alcohol, 1.0)
 	var w := i("marihuana")
 	var c := i("cocaina")
+<<<<<<< HEAD
 	var bj := n("bajon")
 	var m := i("mdma")
 	var rs := n("resaca")
@@ -286,10 +398,35 @@ func _apply(dt: float) -> void:
 		player.roll = sin(_t * 0.5) * 0.05 * a + sin(_t * 0.3) * 0.04 * minf(s, 2.0) + randf_range(-shake, shake)
 	if screen:
 		var on := a + w + c + bj + m + rs + s + st + black + Game.damage_flash > 0.01
+=======
+	var bj := i("bajon")
+	var m := i("mdma")
+	var rs := i("resaca")
+	var s := i("setas")
+	var black := 0.0
+	if _blackout >= 0.0:
+		black = clampf(1.0 - absf(_blackout - 2.0) / 2.0, 0.0, 1.0) * 1.2
+	var pulse := pow(maxf(0.0, sin(_t * TAU * (1.4 + c * 0.8))), 8.0)
+	if env:
+		env.adjustment_saturation = maxf(0.0, 1.0 + 0.35 * w + 0.9 * m + 0.6 * s - 0.55 * rs - 0.25 * c - 0.2 * bj)
+		env.adjustment_contrast = 1.0 + 0.35 * c + 0.15 * m - 0.1 * w
+		env.adjustment_brightness = 1.0 - 0.12 * a + 0.08 * c - 0.15 * bj + 0.1 * m * pulse
+		env.glow_intensity = 0.8 + 0.6 * a + 1.6 * m + 1.0 * s + 0.3 * w
+		env.glow_bloom = 0.04 + 0.2 * a + 0.15 * m
+		var trip := Color.from_hsv(fmod(_t * 0.05, 1.0), 0.7, 0.4)
+		env.fog_light_color = _base_fog.lerp(trip, s * 0.8)
+	var desktop: bool = not player.xr
+	if desktop:
+		player.cam.fov = 75.0 - 10.0 * c + sin(_t * 0.8) * 8.0 * s + sin(_t * 0.6) * 3.0 * a + 4.0 * w
+		player.roll = sin(_t * 0.5) * 0.05 * a + sin(_t * 0.3) * 0.04 * s
+	if screen:
+		var on := a + w + c + bj + m + rs + s + black > 0.01
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 		screen_rect.visible = on and desktop
 		if on:
 			screen.set_shader_parameter("t", _t)
 			screen.set_shader_parameter("drunk", a)
+<<<<<<< HEAD
 			screen.set_shader_parameter("wobble", clampf(0.7 * s + a * 0.3, 0.0, 1.8))
 			screen.set_shader_parameter("hue", minf(s, 2.0) * sin(_t * 0.2) * 0.3)
 			screen.set_shader_parameter("chroma", clampf(minf(m, 2.0) * 0.5 * (0.5 + 0.5 * sin(_t * 8.0)) + minf(s, 2.0) * 0.3, 0.0, 1.2))
@@ -331,3 +468,29 @@ func _apply(dt: float) -> void:
 		if _heart <= 0.0:
 			Sfx.play("heart", 1.0, -4.0 + 2.0 * minf(c, 2.0))
 			_heart = 60.0 / clampf(90.0 + 50.0 * c + 25.0 * m, 60.0, 220.0)
+=======
+			screen.set_shader_parameter("wobble", s + a * 0.3)
+			screen.set_shader_parameter("hue", s * sin(_t * 0.2) * 0.5)
+			screen.set_shader_parameter("chroma", m * (0.5 + 0.5 * sin(_t * 8.0)) + s * 0.4)
+			screen.set_shader_parameter("vignette", 0.3 * a + c * (0.5 + 0.5 * pulse) + 0.4 * bj)
+			var tint := Color(1.08, 1.1, 0.85).lerp(Color(0.85, 0.9, 1.05), clampf(bj + rs, 0.0, 1.0))
+			screen.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
+			screen.set_shader_parameter("tint_amt", clampf(0.35 * w + 0.4 * (bj + rs), 0.0, 1.0))
+			screen.set_shader_parameter("black", clampf(black, 0.0, 1.0))
+	if vision:
+		var col := Color.from_hsv(fmod(_t * 0.1, 1.0), 0.8, 1.0)
+		var alpha := 0.12 * m * (0.6 + 0.4 * pulse) + 0.15 * s + 0.08 * w
+		if w > m and w > s:
+			col = Color(0.5, 0.8, 0.3)
+		vision.set_shader_parameter("tint", Color(col.r, col.g, col.b, alpha))
+		vision.set_shader_parameter("vignette", 0.35 * c * (0.6 + 0.4 * pulse) + 0.3 * a + 0.3 * bj)
+		vision.set_shader_parameter("black", clampf(black, 0.0, 1.0))
+	Sfx.lowpass.cutoff_hz = lerpf(20000.0, 1200.0, pow(a, 1.5))
+	Sfx.reverb.wet = 0.45 * s + 0.2 * w
+	Sfx.music.pitch_scale = 1.0 - 0.08 * w + 0.06 * m + 0.04 * sin(_t * 0.7) * s - 0.05 * bj
+	if c > 0.2 or m > 0.5:
+		_heart -= dt
+		if _heart <= 0.0:
+			Sfx.play("heart", 1.0, -4.0)
+			_heart = 60.0 / (90.0 + 60.0 * c + 30.0 * m)
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2

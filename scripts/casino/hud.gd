@@ -10,8 +10,11 @@ var toast_lbl: Label
 var cross: Label
 var menu: Control
 var play_btn: Button
+<<<<<<< HEAD
 var height_slider: HSlider
 var height_label: Label
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 var _toast_t := 0.0
 
 
@@ -96,6 +99,7 @@ func _build_menu() -> void:
 	mute.text = "Silenciar"
 	mute.toggled.connect(func(on: bool) -> void: Sfx.set_muted(on))
 	box.add_child(mute)
+<<<<<<< HEAD
 	var hl := Label.new()
 	hl.text = "Tu altura: %.2f m" % Game.height
 	box.add_child(hl)
@@ -110,6 +114,8 @@ func _build_menu() -> void:
 	box.add_child(hs)
 	height_slider = hs
 	height_label = hl
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	_button(box, "SALIR", func() -> void: get_tree().quit())
 	var help := Label.new()
 	help.text = "WASD mover · Shift correr · Espacio saltar · Ratón mirar · Clic/E usar · Q/clic der. consumir · G tirar\nF robar (cartera o caja del casino) · H sobornar policía · V cámara · Esc menú"
@@ -129,20 +135,27 @@ func _button(parent: Node, text: String, cb: Callable) -> Button:
 	return b
 
 
+<<<<<<< HEAD
 signal menu_closed
 
 
 func open_menu(v: bool) -> void:
 	if menu.visible and not v:
 		menu_closed.emit.call_deferred()
+=======
+func open_menu(v: bool) -> void:
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	menu.visible = v
 	Game.in_menu = v
 	get_tree().paused = v
 	if v:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		play_btn.text = "CONTINUAR" if Game.time > 0.0 else "JUGAR"
+<<<<<<< HEAD
 		height_slider.set_value_no_signal(Game.height)
 		height_label.text = "Tu altura: %.2f m" % Game.height
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	else:
 		Sfx.start_music()
 		if Game.player and not Game.player.locked:
@@ -155,6 +168,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 
 func _process(dt: float) -> void:
+<<<<<<< HEAD
 	var gear := ""
 	if Game.armor > 0.0:
 		gear += "   Chaleco %d" % int(Game.armor)
@@ -171,6 +185,12 @@ func _process(dt: float) -> void:
 		lines.append("En la mano: %s%s" % [Shop.ITEMS[Game.held_id]["name"], extra])
 	if Game.holsters and Game.holsters.summary() != "":
 		lines.append("Fundas: " + Game.holsters.summary())
+=======
+	money_lbl.text = "$%d  %s" % [Game.money, "★".repeat(Game.wanted)]
+	var lines := []
+	if Game.held_id != "":
+		lines.append("En la mano: %s%s" % [Shop.ITEMS[Game.held_id]["name"], "  (¡ILEGAL!)" if Game.held_is_illegal() else ""])
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 	if Game.effects:
 		var st: String = Game.effects.status_text()
 		if st != "":
@@ -183,7 +203,10 @@ func _process(dt: float) -> void:
 	cross.visible = not Game.in_menu and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	_toast_t -= dt
 	toast_lbl.modulate.a = clampf(_toast_t, 0.0, 1.0)
+<<<<<<< HEAD
 	toast_lbl.visible = _toast_t > 0.0
+=======
+>>>>>>> fe893486c54603dac3b9f140610e208417fe21a2
 
 
 func _on_toast(t: String) -> void:
